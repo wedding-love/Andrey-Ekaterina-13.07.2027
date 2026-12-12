@@ -80,10 +80,13 @@ body {
   background-color: var(--beige);
 }
 
+/* Локация: рамка слегка сжимается под блок, контент подстраивается */
 .bg-four {
   background-image: url('./Винтажная кремово-коричневая рамка.png');
-  background-size: cover;
+  background-size: 100% 100%;
+  -webkit-background-size: 100% 100%;
   background-position: center center;
+  background-repeat: no-repeat;
 }
 
 .content {
@@ -106,13 +109,13 @@ body {
 }
 
 /* ==================================
-   АНИМАЦИИ
+   АНИМАЦИИ (появление снизу вверх при полной видимости)
 ================================== */
 .fade,
 .fade-in,
 .divider {
   opacity: 0;
-  transform: translate3d(0, 5px, 0);
+  transform: translate3d(0, 28px, 0);
   filter: blur(1px);
   transition:
     opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
@@ -184,7 +187,7 @@ body {
   text-shadow: none;
   flex-shrink: 0;
   opacity: 0;
-  transform: translate3d(0, 8px, 0);
+  transform: translate3d(0, 24px, 0);
   backface-visibility: hidden;
 }
 
@@ -335,8 +338,10 @@ body {
   align-items: center;
   gap: clamp(14px, 3.4vw, 30px);
   opacity: 0;
-  transform: translate3d(0, 4px, 0);
-  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1), transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
   text-shadow: var(--soft-shadow);
 }
@@ -462,9 +467,14 @@ body {
 /* ==================================
    ПЯТАЯ СЕКЦИЯ (ЛОКАЦИЯ)
 ================================== */
+.section--four {
+  padding: clamp(36px, 8vh, 90px) clamp(20px, 6vw, 80px);
+}
+
 .content--four {
   color: var(--brown);
-  max-width: 820px;
+  max-width: 620px;
+  padding: clamp(22px, 4.5vh, 48px) clamp(22px, 5vw, 56px);
   gap: clamp(12px, 2vh, 22px);
   margin: auto;
   display: flex;
@@ -478,7 +488,7 @@ body {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2.2rem, 7.4vw, 4.6rem);
+  font-size: clamp(2rem, 6.6vw, 4rem);
   line-height: 1.1;
   letter-spacing: 0.01em;
 }
@@ -491,14 +501,14 @@ body {
   line-height: 1.65;
   opacity: 0.9;
   margin: 0 auto;
-  max-width: 560px;
+  max-width: 520px;
   text-align: center;
   text-wrap: balance;
 }
 
 .location-photo {
   display: block;
-  width: clamp(200px, 56vw, 325px);
+  width: clamp(180px, 46vw, 300px);
   max-width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -648,7 +658,7 @@ body {
 .guest-form {
   display: flex;
   flex-direction: column;
-  gap: clamp(30px, 4.5vh, 42px); /* отступ между вопросами */
+  gap: clamp(30px, 4.5vh, 42px);
   width: 100%;
   text-align: left;
 }
@@ -656,12 +666,23 @@ body {
 .guest-field {
   display: flex;
   flex-direction: column;
-  gap: 14px; /* воздух между формулировкой вопроса и ответами */
+  gap: 14px;
   width: 100%;
   min-width: 0;
   color: var(--beige);
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 1.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.guest-field.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .guest-field > label,
@@ -702,7 +723,7 @@ body {
 .guest-options {
   display: flex;
   flex-direction: column;
-  gap: 12px; /* расстояние между вариантами ответа */
+  gap: 12px;
   padding-top: 0;
 }
 
@@ -786,12 +807,12 @@ body {
   color: var(--beige);
 }
 
-/* Слева — обращение, справа — контакты в ту же строку */
+/* Слева текст, справа контакты — на любой ширине */
 .contacts-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(18px, 4vw, 56px);
+  gap: clamp(8px, 2.5vw, 48px);
   text-align: left;
 }
 
@@ -802,18 +823,21 @@ body {
 
 .contacts-details {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
-  gap: 10px clamp(18px, 2.5vw, 34px);
+  justify-content: flex-start;
+  gap: clamp(6px, 1.8vw, 30px);
+  min-width: 0;
 }
 
-/* Имя и значение — в одну строку */
+/* Имя и значение всегда на одной строке */
 .contact-column {
-  display: flex;
+  display: inline-flex;
   flex-direction: row;
   align-items: baseline;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
+  white-space: nowrap;
 }
 
 .contact-name {
@@ -834,6 +858,14 @@ body {
 /* ==================================
    АДАПТИВ
 ================================== */
+@media (max-width: 640px) {
+  .section--contacts { padding-left: 10px; padding-right: 10px; }
+  .contacts-info { font-size: 0.68rem; }
+  .contacts-layout { gap: 8px; }
+  .contacts-details { gap: 8px; }
+  .contact-column { gap: 4px; }
+}
+
 @media (max-width: 480px) {
   .content--one { transform: translateY(17vh); }
   .names { font-size: clamp(1.9rem, 10.8vw, 3.6rem); }
@@ -847,15 +879,14 @@ body {
   .love-slide { flex: 0 0 100%; width: 100%; }
 
   .section--four { min-height: 100vh; }
-  .location-photo { width: min(72vw, 310px); }
-
-  .contacts-layout { grid-template-columns: 1fr; gap: 16px; }
-  .contacts-details { gap: 8px 18px; }
-  .contact-column { font-size: 0.88rem; }
 
   .love-arrow { width: 36px; height: 36px; font-size: 1.6rem; }
   .love-arrow.prev { left: 1vw; }
   .love-arrow.next { right: 1vw; }
+}
+
+@media (max-width: 400px) {
+  .contacts-info { font-size: 0.6rem; }
 }
 
 @media (min-width: 1600px) {
@@ -1039,11 +1070,11 @@ body {
     <div class="content content--guest">
       <h2 class="guest-head fade-in">Анкета гостя</h2>
       <p class="guest-intro fade-in delay-1">
-        Пожалуйста, ответьте на несколько вопросов, чтобы мы могли подготовиться к празднику.<br>
-        Ответы принимаются до <strong>01.03.2027</strong>.
+        Пожалуйста, ответьте на несколько вопросов до <strong>01.03.2027</strong>,
+        чтобы мы могли подготовиться к празднику.
       </p>
 
-      <form class="guest-form fade-in delay-2">
+      <form class="guest-form">
         <div class="guest-field">
           <label for="guest-name">Ваше имя и фамилия</label>
           <input class="guest-input" id="guest-name" name="guest-name" type="text" placeholder="Имя и фамилия" autocomplete="name" required>
@@ -1134,16 +1165,17 @@ body {
 </main>
 
 <script>
+// Появление только при полной видимости элемента
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.intersectionRatio > 0) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.98) {
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
   },
-  { threshold: 0.06, rootMargin: '0px 0px -3% 0px' }
+  { threshold: [0.98] }
 );
 
 document.querySelectorAll(
@@ -1172,13 +1204,8 @@ if (loveGallery && loveSlides.length > 1 && prevBtn && nextBtn) {
     });
   };
 
-  prevBtn.addEventListener('click', () => {
-    goToSlide(getCurrentIndex() - 1);
-  });
-
-  nextBtn.addEventListener('click', () => {
-    goToSlide(getCurrentIndex() + 1);
-  });
+  prevBtn.addEventListener('click', () => goToSlide(getCurrentIndex() - 1));
+  nextBtn.addEventListener('click', () => goToSlide(getCurrentIndex() + 1));
 }
 
 const guestForm = document.querySelector('.guest-form');
