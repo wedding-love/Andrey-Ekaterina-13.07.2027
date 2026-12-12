@@ -52,7 +52,7 @@ body {
   padding: clamp(20px, 6vh, 60px) clamp(16px, 6vw, 60px);
   scroll-snap-align: start;
   overflow: hidden;
-  background-color: #1a1113;
+  background-color: #1a1113; /* Темный фон по умолчанию */
 }
 
 .section--three {
@@ -76,19 +76,23 @@ body {
 }
 
 .bg-one {
-  background-image: url('2026-12-12 15.19.09.jpg');
+  background-image: url('./2026-12-12 15.19.09.jpg');
 }
 
 .bg-two {
-  background-image: url('Шоколадно-коричневый шёлковый фон.png');
+  /* Фон для календаря (шёлк) */
+  background-image: url('./шёлк.png');
+  background-color: var(--brown); /* Страховка: если фото не загрузится, фон будет коричневым */
 }
 
 .bg-three {
-  background-image: url('Минималистичный коричневый цветок на бежевом фоне.png');
+  /* Фон для тайминга (цветок) */
+  background-image: url('./цветок.png');
+  background-color: var(--beige); /* Страховка: если фото не загрузится, фон будет бежевым */
 }
 
 .bg-four {
-  background-image: url('Винтажная кремово-коричневая рамка.png');
+  background-image: url('./Винтажная кремово-коричневая рамка.png');
   background-size: contain;
   background-position: center;
 }
@@ -105,11 +109,11 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН (Текст опущен ниже)
+   ГЛАВНЫЙ ЭКРАН (Текст опущен ближе к концу)
 ================================== */
 .content--one {
   color: var(--brown);
-  transform: translateY(18vh); 
+  transform: translateY(20vh); 
 }
 
 .content--two {
@@ -821,7 +825,7 @@ body {
       </p>
       <img
         class="location-photo fade-in delay-2"
-        src="2026-12-12 15.21.10.jpg"
+        src="./2026-12-12 15.21.10.jpg"
         alt="Фото локации Шервуд"
         loading="lazy"
       >
@@ -845,7 +849,7 @@ body {
       </p>
       <img
         class="dresscode-palette-image fade-in delay-2"
-        src="Изображение 45-Photoroom.png"
+        src="./Изображение 45-Photoroom.png"
         alt="Цветовая палитра дресс-кода свадьбы"
         loading="lazy"
       >
