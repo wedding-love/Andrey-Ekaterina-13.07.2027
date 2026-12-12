@@ -1,3 +1,13 @@
+Вот полный обновлённый код с учётом всех ваших правок. 
+
+**Что сделано:**
+1. **Размер блоков** — убраны жесткие ограничения (`min-height: 100vh`) для всех секций, кроме первой. Теперь каждый блок занимает ровно столько места, сколько нужно для контента.
+2. **Love Story** — блок перенесён сразу после Тайминга. Слайдер сделан «выпуклым»: в центре активное фото, а по бокам видны края соседних (использован JS для определения центрального слайда).
+3. **Дресс-код** — добавлено фото `Изображение 4-Photoroom-2.png`. Теперь это аккуратный горизонтальный слайдер.
+4. **Локация** — текст и кнопка немного сжаты (уменьшен шрифт), а фоновое изображение растянуто (`background-size: 110% 110%`).
+5. **Анкета гостя** — полностью восстановлены все нужные вопросы (напитки, горячее, аллергии, трансфер, парковка, гостевой домик) и дедлайн `До 01.03.2027`.
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -42,13 +52,18 @@ body {
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: 100vh;
+  /* Блоки занимают только нужное место */
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(20px, 6vh, 60px) clamp(16px, 6vw, 60px);
+  padding: clamp(60px, 10vh, 100px) clamp(16px, 6vw, 60px);
   overflow: hidden;
   background-color: #1a1113;
+}
+
+/* Первая секция на весь экран */
+.section--one {
+  min-height: 100vh;
 }
 
 /* ==================================
@@ -80,9 +95,10 @@ body {
   background-color: var(--beige); 
 }
 
+/* Локация: фон чуть растянут */
 .bg-four {
   background-image: url('./Винтажная кремово-коричневая рамка.png');
-  background-size: contain;
+  background-size: 110% 110%;
   background-position: center;
 }
 
@@ -210,8 +226,7 @@ body {
   color: var(--beige);
   max-width: 820px;
   gap: clamp(14px, 2.6vh, 26px);
-  margin-bottom: auto;
-  margin-top: 8vh;
+  margin: auto;
 }
 
 .invite-head {
@@ -303,81 +318,13 @@ body {
 .cal-heart { font-size: clamp(1.1rem, 2.8vw, 1.3rem); line-height: 1; }
 
 /* ==================================
-   НОВАЯ СЕКЦИЯ: LOVE STORY
-================================== */
-.section--love {
-  background-color: var(--beige);
-  color: var(--brown);
-  flex-direction: column;
-  padding: 60px 0;
-}
-
-.content--love {
-  max-width: 100%;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-}
-
-.love-head {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(2.5rem, 7.5vw, 4rem);
-  margin-bottom: 10px;
-}
-
-.love-text {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 300;
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
-  margin-bottom: 30px;
-  padding: 0 20px;
-}
-
-.love-gallery {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  gap: 20px;
-  padding: 20px clamp(20px, 6vw, 60px);
-  width: 100%;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE/Edge */
-}
-
-.love-gallery::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
-}
-
-.love-slide {
-  flex: 0 0 auto;
-  width: clamp(260px, 75vw, 360px);
-  scroll-snap-align: center;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  aspect-ratio: 3 / 4;
-}
-
-.love-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  -webkit-user-select: none;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* ==================================
    ТРЕТЬЯ СЕКЦИЯ (ТАЙМИНГ)
 ================================== */
 .content--three {
   color: var(--brown);
   max-width: 760px;
   gap: clamp(14px, 2.4vh, 28px);
-  margin: 0;
-  transform: translateY(-4vh); 
+  margin: auto;
 }
 
 .timing-head {
@@ -435,12 +382,87 @@ body {
 }
 
 /* ==================================
+   НОВАЯ СЕКЦИЯ: LOVE STORY (ВЫПУКЛЫЙ СЛАЙДЕР)
+================================== */
+.section--love {
+  background-color: var(--beige);
+  color: var(--brown);
+  padding: 60px 0;
+}
+
+.content--love {
+  max-width: 100%;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.love-head {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 7.5vw, 4rem);
+  margin-bottom: 10px;
+}
+
+.love-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  margin-bottom: 30px;
+  padding: 0 20px;
+}
+
+.love-gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+  padding: 20px 10vw;
+  width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.love-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.love-slide {
+  flex: 0 0 65vw;
+  max-width: 400px;
+  scroll-snap-align: center;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  aspect-ratio: 3 / 4;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 0.5;
+  transform: scale(0.85);
+}
+
+.love-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.love-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ==================================
    ЧЕТВЁРТАЯ СЕКЦИЯ (ЛОКАЦИЯ)
 ================================== */
 .content--four {
   color: var(--brown);
   max-width: 780px;
   gap: clamp(8px, 1.6vh, 18px);
+  margin: auto;
 }
 
 .location-head {
@@ -452,12 +474,13 @@ body {
   letter-spacing: 0.01em;
 }
 
+/* Сжатый текст локации */
 .location-address {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  font-size: clamp(0.95rem, 2.4vw, 1.2rem);
-  letter-spacing: 0.14em;
-  line-height: 1.5;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  letter-spacing: 0.1em;
+  line-height: 1.4;
   opacity: 0.9;
   margin-top: -2px;
   margin-bottom: clamp(4px, 1vh, 10px);
@@ -474,12 +497,13 @@ body {
   margin: 0 auto;
 }
 
+/* Сжатая кнопка локации */
 .location-btn {
   display: inline-block;
   font-family: 'Montserrat', sans-serif;
   font-weight: 400;
-  font-size: clamp(0.85rem, 3vw, 1rem);
-  letter-spacing: 0.18em;
+  font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--brown);
@@ -487,7 +511,7 @@ body {
   background-color: rgba(255, 255, 255, 0.25);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  padding: 0.95em 2.2em;
+  padding: 0.8em 1.8em;
   border-radius: 999px;
   transition: background-color 0.4s ease, color 0.4s ease;
   cursor: pointer;
@@ -504,7 +528,7 @@ body {
    ПЯТАЯ СЕКЦИЯ (ДРЕСС-КОД)
 ================================== */
 .section--five {
-  padding: clamp(70px, 10vh, 120px) clamp(20px, 6vw, 60px);
+  padding: clamp(60px, 10vh, 100px) clamp(20px, 6vw, 60px);
   background: var(--brown);
   color: var(--beige);
 }
@@ -534,20 +558,41 @@ body {
   color: var(--beige);
 }
 
-.dresscode-palette-image {
-  display: block;
-  width: min(100%, 680px);
-  max-height: 560px;
-  height: auto;
-  object-fit: contain;
-  margin: clamp(10px, 2vh, 22px) auto 0;
+/* Обертка для слайдера дресс-кода */
+.dresscode-slider-wrapper {
+  width: 100%;
+  max-width: 800px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.dresscode-slider {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 15px;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.dresscode-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.dresscode-slide-img {
+  flex: 0 0 auto;
+  width: 80%;
+  max-width: 500px;
+  scroll-snap-align: center;
+  border-radius: 6px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
 }
 
 /* ==================================
-   ШЕСТАЯ СЕКЦИЯ (ПОЖЕЛАНИЯ + АНКЕТА + КОНТАКТЫ)
+   ШЕСТАЯ СЕКЦИЯ (ПОЖЕЛАНИЯ + АНКЕТА)
 ================================== */
 .section--six {
-  padding: clamp(58px, 9vh, 100px) clamp(18px, 6vw, 60px);
+  padding: clamp(50px, 8vh, 90px) clamp(18px, 6vw, 60px);
   background: var(--light-bg);
   display: flex;
   flex-direction: column;
@@ -757,11 +802,11 @@ body {
 ================================== */
 @media (max-width: 480px) {
   .content--one { transform: translateY(12vh); }
-  .content--three { transform: translateY(-2vh); }
   .names { font-size: clamp(1.9rem, 10.8vw, 3.6rem); }
   .dark-container { padding: 30px 15px; }
   .section--six { padding: 50px 5vw; }
-  .love-slide { width: 80vw; }
+  .love-slide { flex: 0 0 75vw; }
+  .dresscode-slide-img { width: 90%; }
 }
 
 @media (min-width: 1600px) {
@@ -775,13 +820,13 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade, .fade-in, .timing-item, .guest-field, .divider, body {
+  .fade, .fade-in, .timing-item, .guest-field, .divider, .love-slide, body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     transform: none !important;
     filter: none !important;
   }
-  .fade, .fade-in, .timing-item, .guest-field, body { opacity: 1 !important; }
+  .fade, .fade-in, .timing-item, .guest-field, .love-slide, body { opacity: 1 !important; }
   .divider { opacity: 0.45 !important; }
 }
 </style>
@@ -843,22 +888,6 @@ body {
     </div>
   </section>
 
-  <!-- НОВАЯ СЕКЦИЯ: LOVE STORY -->
-  <section class="section section--love">
-    <div class="content content--love">
-      <h2 class="love-head fade-in">Love Story</h2>
-      <p class="love-text fade-in delay-1">Наша маленькая вселенная</p>
-      
-      <div class="love-gallery fade-in delay-2">
-        <div class="love-slide"><img src="./2026-12-12 16.10.58.jpg" alt="Love Story 1" loading="lazy"></div>
-        <div class="love-slide"><img src="./2026-12-12 16.11.03.jpg" alt="Love Story 2" loading="lazy"></div>
-        <div class="love-slide"><img src="./2026-12-12 16.11.07.jpg" alt="Love Story 3" loading="lazy"></div>
-        <div class="love-slide"><img src="./2026-12-12 16.11.11.jpg" alt="Love Story 4" loading="lazy"></div>
-        <div class="love-slide"><img src="./2026-12-12 16.11.16.jpg" alt="Love Story 5" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- СЕКЦИЯ 3: ТАЙМИНГ ДНЯ -->
   <section class="section section--three">
     <div class="section__bg bg-three"></div>
@@ -881,6 +910,22 @@ body {
           <span class="timing-time">21:00</span>
           <span class="timing-event">Завершение вечера</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НОВАЯ СЕКЦИЯ: LOVE STORY (ПОСЛЕ ТАЙМИНГА) -->
+  <section class="section section--love">
+    <div class="content content--love">
+      <h2 class="love-head fade-in">Love Story</h2>
+      <p class="love-text fade-in delay-1">Наша маленькая вселенная</p>
+      
+      <div class="love-gallery fade-in delay-2">
+        <div class="love-slide"><img src="./2026-12-12 16.10.58.jpg" alt="Love Story 1" loading="lazy"></div>
+        <div class="love-slide"><img src="./2026-12-12 16.11.03.jpg" alt="Love Story 2" loading="lazy"></div>
+        <div class="love-slide"><img src="./2026-12-12 16.11.07.jpg" alt="Love Story 3" loading="lazy"></div>
+        <div class="love-slide"><img src="./2026-12-12 16.11.11.jpg" alt="Love Story 4" loading="lazy"></div>
+        <div class="love-slide"><img src="./2026-12-12 16.11.16.jpg" alt="Love Story 5" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -920,12 +965,14 @@ body {
       <p class="dresscode-text fade-in delay-1">
         Дорогие гости! Мы будем очень счастливы, если вы поддержите атмосферу нашего праздника и выберете наряды в теплой, уютной гамме. Для нас идеально подойдут оттенки шоколада, благородного коричневого, нежного молочного и мягкого бежевого. Главное — чтобы вам было комфортно, а ваши улыбки делали этот день еще более теплым и светлым!
       </p>
-      <img
-        class="dresscode-palette-image fade-in delay-2"
-        src="./Изображение 45-Photoroom.png"
-        alt="Цветовая палитра дресс-кода свадьбы"
-        loading="lazy"
-      >
+      
+      <!-- Слайдер дресс-кода -->
+      <div class="dresscode-slider-wrapper fade-in delay-2">
+        <div class="dresscode-slider">
+          <img src="./Изображение 45-Photoroom.png" alt="Цветовая палитра" class="dresscode-slide-img">
+          <img src="./Изображение 4-Photoroom-2.png" alt="Дресс-код" class="dresscode-slide-img">
+        </div>
+      </div>
     </div>
   </section>
 
@@ -946,7 +993,7 @@ body {
       <h2 class="guest-head">Анкета гостя</h2>
       <p class="guest-intro">
         Пожалуйста, ответьте на несколько вопросов, чтобы мы могли подготовиться к празднику.<br>
-        Ответы принимаются до <strong>01.03.2027</strong>.
+        <strong>До 01.03.2027 дать ответ</strong>
       </p>
 
       <form class="guest-form">
@@ -956,10 +1003,10 @@ body {
         </div>
 
         <fieldset class="guest-field" style="border:0;">
-          <legend class="guest-question">Сможете ли вы присутствовать на нашей свадьбе?</legend>
+          <legend class="guest-question">Сможете ли вы присутствовать?</legend>
           <div class="guest-options">
-            <label class="guest-option"><input type="radio" name="attendance" value="Буду с радостью" required> Да, с радостью буду!</label>
-            <label class="guest-option"><input type="radio" name="attendance" value="Не смогу присутствовать"> К сожалению, не смогу присутствовать</label>
+            <label class="guest-option"><input type="radio" name="attendance" value="Да" required> Да, с радостью буду!</label>
+            <label class="guest-option"><input type="radio" name="attendance" value="Нет"> К сожалению, не смогу</label>
           </div>
         </fieldset>
 
@@ -971,7 +1018,7 @@ body {
             <label class="guest-option"><input type="checkbox" name="drinks" value="Красное вино"> Красное вино</label>
             <label class="guest-option"><input type="checkbox" name="drinks" value="Водка"> Водка</label>
             <label class="guest-option"><input type="checkbox" name="drinks" value="Виски"> Виски</label>
-            <label class="guest-option"><input type="checkbox" name="drinks" value="Безалкогольные напитки"> Безалкогольные</label>
+            <label class="guest-option"><input type="checkbox" name="drinks" value="Безалкогольные"> Безалкогольные</label>
           </div>
         </fieldset>
 
@@ -1015,7 +1062,7 @@ body {
         <button class="guest-submit" type="submit">Отправить</button>
       </form>
 
-      <!-- Блок контактов внутри темного контейнера -->
+      <!-- Блок контактов -->
       <div class="contact-info fade-in">
         <strong>Остались вопросы?</strong>
         Свяжитесь с нами:<br><br>
@@ -1043,9 +1090,31 @@ const revealObserver = new IntersectionObserver(
 );
 
 document.querySelectorAll(
-  '.fade, .fade-in, .divider, .timing-item, .guest-field, .love-gallery'
+  '.fade, .fade-in, .divider, .timing-item, .guest-field, .love-gallery, .dresscode-slider-wrapper'
 ).forEach((element) => revealObserver.observe(element));
 
+// Выпуклый слайдер Love Story
+const loveGallery = document.querySelector('.love-gallery');
+const loveSlides = document.querySelectorAll('.love-slide');
+
+if (loveGallery && loveSlides.length > 0) {
+  const slideObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-active');
+      } else {
+        entry.target.classList.remove('is-active');
+      }
+    });
+  }, {
+    root: loveGallery,
+    threshold: 0.6 // Активируется, когда картинка видна на 60%
+  });
+
+  loveSlides.forEach(slide => slideObserver.observe(slide));
+}
+
+// Анкета
 const guestForm = document.querySelector('.guest-form');
 
 if (guestForm) {
@@ -1076,3 +1145,4 @@ if (guestForm) {
 
 </body>
 </html>
+```
