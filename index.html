@@ -12,7 +12,7 @@
 
 <style>
 :root {
-  --burgundy: #7A1F2B;
+  --brown: #52281a;
   --blue: #c6dcf3;
   --beige: #e0cfb5;
   --soft-shadow: 0 1px 14px rgba(255, 255, 255, 0.30);
@@ -85,12 +85,12 @@ body {
 }
 
 .bg-two {
-  background-image: url('Изображение 2.jpeg');
+  background-image: url('Шоколадно-коричневый шёлковый фон.png');
 }
 
 .bg-three {
-  background-image: url('Изображение 10.jpeg');
-  background-position: center 60%;
+  background-image: url('Минималистичный коричневый цветок на бежевом фоне.png');
+  background-position: center;
 }
 
 .bg-four {
@@ -109,7 +109,9 @@ body {
 }
 
 .content--one {
-  color: var(--burgundy);
+  color: var(--brown);
+  /* Опускаем текст на главном экране чуть ниже */
+  transform: translateY(10vh);
 }
 
 .content--two {
@@ -121,14 +123,14 @@ body {
 }
 
 .content--three {
-  color: var(--burgundy);
+  color: var(--brown);
   max-width: 760px;
   gap: clamp(14px, 2.4vh, 28px);
   margin: 0;
 }
 
 .content--four {
-  color: var(--burgundy);
+  color: var(--brown);
   max-width: 780px;
   gap: clamp(8px, 1.6vh, 18px);
 }
@@ -433,16 +435,31 @@ body {
   margin-bottom: clamp(4px, 1vh, 10px);
 }
 
+/* Обертка для фото с рамкой */
+.location-photo-wrapper {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(15px, 4vw, 25px); /* Отступы для рамки */
+  max-width: 100%;
+}
+
 .location-photo {
   display: block;
   width: clamp(190px, 58vw, 360px);
   max-width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 4px;
-  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.28);
-  -webkit-user-select: none;
-  user-select: none;
+  border-radius: 2px;
+}
+
+.location-frame {
+  position: absolute;
+  inset: 0;
+  background: url('Винтажная кремово-коричневая рамка.png') center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .location-btn {
@@ -453,7 +470,7 @@ body {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--burgundy);
+  color: var(--brown);
   border: 1px solid currentColor;
   background-color: rgba(255, 255, 255, 0.25);
   -webkit-backdrop-filter: blur(6px);
@@ -466,7 +483,7 @@ body {
 
 .location-btn:hover,
 .location-btn:focus-visible {
-  background-color: var(--burgundy);
+  background-color: var(--brown);
   color: #ffffff;
   outline: none;
 }
@@ -488,6 +505,10 @@ body {
 
   .content {
     gap: clamp(10px, 2vh, 22px);
+  }
+
+  .content--one {
+    transform: translateY(6vh); /* Меньше сдвиг на мобильных */
   }
 
   .content--two {
@@ -637,6 +658,10 @@ body {
 
   .content {
     gap: 8px;
+  }
+
+  .content--one {
+    transform: translateY(2vh);
   }
 
   .content--two {
@@ -1226,13 +1251,16 @@ body {
         Координаты: 56°13'28.9'N, 37°46'59.1"Е
       </p>
 
-      <img
-        class="location-photo fade-in delay-2"
-        src="2026-12-12 15.21.10.jpg"
-        alt="Фото локации Шервуд"
-        loading="lazy"
-        decoding="async"
-      >
+      <div class="location-photo-wrapper fade-in delay-2">
+        <img
+          class="location-photo"
+          src="2026-12-12 15.21.10.jpg"
+          alt="Фото локации Шервуд"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="location-frame"></div>
+      </div>
 
       <a
         class="location-btn fade-in delay-3"
@@ -1381,7 +1409,6 @@ const revealObserver = new IntersectionObserver(
     entries.forEach((entry) => {
       if (entry.isIntersecting && entry.intersectionRatio > 0) {
         entry.target.classList.add('visible');
-        // Элемент плавно появляется один раз — когда действительно попадает в экран.
         observer.unobserve(entry.target);
       }
     });
@@ -1392,8 +1419,6 @@ const revealObserver = new IntersectionObserver(
   }
 );
 
-/* Все текстовые элементы, фотографии, разделитель, тайминг и поля анкеты
-   начинают анимацию только при появлении в видимой области экрана. */
 document.querySelectorAll(
   '.fade, .fade-in, .divider, .timing-item, .guest-field'
 ).forEach((element) => revealObserver.observe(element));
@@ -1417,8 +1442,6 @@ if (guestForm) {
       guesthouse: formData.get('guesthouse')
     };
 
-    // Пока ответы доступны в консоли браузера.
-    // Для получения ответов организаторами подключите Google Sheets или Firebase.
     console.log('Ответ гостя:', guestAnswers);
     const submitButton = guestForm.querySelector('.guest-submit');
     submitButton.disabled = true;
