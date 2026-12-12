@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -17,6 +17,8 @@
   --light-bg: #f7f1f1;
   --love-bg: #e6d1b6;
   --soft-shadow: 0 1px 14px rgba(255, 255, 255, 0.30);
+  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-slow: 2.6s;
 }
 
 *,
@@ -51,10 +53,12 @@ body {
   background-color: #1a1113;
 }
 
+/* Первая секция: текст прижат к самому низу блока */
 .section--one {
   min-height: 100vh;
-  align-items: flex-start;
-  padding-top: clamp(16px, 4vh, 44px);
+  align-items: flex-end;
+  padding-top: clamp(40px, 8vh, 80px);
+  padding-bottom: clamp(28px, 6vh, 70px);
 }
 
 /* ==================================
@@ -84,7 +88,6 @@ body {
   background-color: var(--beige);
 }
 
-/* Локация: рамка слегка сжимается под блок, контент подстраивается */
 .bg-four {
   background-image: url('./Винтажная кремово-коричневая рамка.png');
   background-size: 100% 100%;
@@ -105,7 +108,7 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН — текст у верхнего края, жирный
+   ГЛАВНЫЙ ЭКРАН — жирнее, у нижнего края
 ================================== */
 .content--one {
   color: var(--brown);
@@ -114,20 +117,20 @@ body {
 }
 
 .content--one .wedding-day {
-  font-weight: 600;
-  letter-spacing: clamp(0.22em, 0.6vw, 0.6em);
+  font-weight: 700;
+  letter-spacing: clamp(0.24em, 0.65vw, 0.65em);
 }
 
 .content--one .names {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .content--one .names .amp {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .content--one .date {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .content--one .wedding-day,
@@ -140,18 +143,18 @@ body {
 }
 
 /* ==================================
-   АНИМАЦИИ (снизу вверх, при полной видимости)
+   АНИМАЦИИ: медленно, плавно, эффектно
 ================================== */
 .fade,
 .fade-in,
 .divider {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  filter: blur(1px);
+  transform: translate3d(0, 40px, 0);
+  filter: blur(2px);
   transition:
-    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--dur-slow) var(--ease-slow),
+    transform var(--dur-slow) var(--ease-slow),
+    filter var(--dur-slow) var(--ease-slow);
   will-change: opacity, transform, filter;
   text-shadow: var(--soft-shadow);
 }
@@ -164,12 +167,12 @@ body {
   filter: blur(0);
 }
 
-.delay-1 { transition-delay: 0.12s; }
-.delay-2 { transition-delay: 0.24s; }
-.delay-3 { transition-delay: 0.36s; }
+.delay-1 { transition-delay: 0.18s; }
+.delay-2 { transition-delay: 0.38s; }
+.delay-3 { transition-delay: 0.58s; }
 
 /* ==================================
-   ПЕРВАЯ СЕКЦИЯ
+   ПЕРВАЯ СЕКЦИЯ (типографика)
 ================================== */
 .wedding-day {
   font-family: 'Montserrat', sans-serif;
@@ -178,7 +181,7 @@ body {
   letter-spacing: clamp(0.22em, 0.6vw, 0.6em);
   text-transform: uppercase;
   padding-left: clamp(0.22em, 0.6vw, 0.6em);
-  transition-delay: 0.4s;
+  transition-delay: 0.5s;
   line-height: 1.4;
 }
 
@@ -195,7 +198,7 @@ body {
   align-items: baseline;
   justify-content: center;
   gap: 0.25em;
-  transition-delay: 0.9s;
+  transition-delay: 1.1s;
   max-width: 100%;
 }
 
@@ -218,7 +221,7 @@ body {
   text-shadow: none;
   flex-shrink: 0;
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 30px, 0);
   backface-visibility: hidden;
 }
 
@@ -233,7 +236,7 @@ body {
   font-size: clamp(1.05rem, 3.4vw, 1.75rem);
   letter-spacing: clamp(0.22em, 0.55vw, 0.48em);
   padding-left: clamp(0.22em, 0.55vw, 0.48em);
-  transition-delay: 1.4s;
+  transition-delay: 1.7s;
   line-height: 1.4;
 }
 
@@ -369,19 +372,19 @@ body {
   align-items: center;
   gap: clamp(14px, 3.4vw, 30px);
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 40px, 0);
   transition:
-    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--dur-slow) var(--ease-slow),
+    transform var(--dur-slow) var(--ease-slow);
   will-change: opacity, transform;
   text-shadow: var(--soft-shadow);
 }
 
 .timing-item.visible { opacity: 1; transform: translate3d(0, 0, 0); }
-.timing-item:nth-child(1) { transition-delay: 0.04s; }
-.timing-item:nth-child(2) { transition-delay: 0.09s; }
-.timing-item:nth-child(3) { transition-delay: 0.14s; }
-.timing-item:nth-child(4) { transition-delay: 0.19s; }
+.timing-item:nth-child(1) { transition-delay: 0.08s; }
+.timing-item:nth-child(2) { transition-delay: 0.16s; }
+.timing-item:nth-child(3) { transition-delay: 0.24s; }
+.timing-item:nth-child(4) { transition-delay: 0.32s; }
 
 .timing-time {
   font-family: 'Montserrat', sans-serif;
@@ -402,7 +405,7 @@ body {
 }
 
 /* ==================================
-   ЧЕТВЁРТАЯ СЕКЦИЯ (LOVE STORY)
+   ЧЕТВЁРТАЯ СЕКЦИЯ (LOVE STORY) — без анимации появления
 ================================== */
 .section--love {
   width: 100%;
@@ -430,20 +433,6 @@ body {
   align-items: stretch;
   width: 100%;
   height: 100%;
-}
-
-.love-reveal {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition:
-    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.love-reveal.visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 .love-gallery {
@@ -718,10 +707,10 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 40px, 0);
   transition:
-    opacity 1.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--dur-slow) var(--ease-slow),
+    transform var(--dur-slow) var(--ease-slow);
   will-change: opacity, transform;
 }
 
@@ -820,7 +809,7 @@ body {
 }
 
 /* ==================================
-   ДЕВЯТАЯ СЕКЦИЯ (КОНТАКТЫ)
+   ДЕВЯТАЯ СЕКЦИЯ (КОНТАКТЫ) — столбиком
 ================================== */
 .section--contacts {
   background-color: var(--brown);
@@ -844,57 +833,38 @@ body {
   margin-bottom: 20px;
 }
 
-.contacts-info {
+/* Всё в столбик: текст → имя → номер → Telegram */
+.contacts-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.88rem, 1.8vw, 1.05rem);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
   font-weight: 300;
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--beige);
 }
 
-/* Слева — обращение, справа — контакты в столбик */
-.contacts-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(12px, 4vw, 48px);
-  text-align: left;
-}
-
 .contacts-prompt {
-  text-align: left;
-  margin: 0;
-}
-
-.contacts-details {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  min-width: 0;
-}
-
-.contact-column {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 8px;
-  min-width: 0;
-  white-space: nowrap;
+  margin: 0 0 6px;
+  opacity: 0.9;
 }
 
 .contact-name {
+  margin: 6px 0 0;
   opacity: 0.75;
   white-space: nowrap;
 }
 
-/* Убираем любое подчёркивание у контактов */
-.contacts-info a,
-.contacts-info a:link,
-.contacts-info a:visited,
-.contacts-info a:hover,
-.contacts-info a:focus,
-.contacts-info a:active {
+/* Убираем подчёркивание у контактов */
+.contacts-stack a,
+.contacts-stack a:link,
+.contacts-stack a:visited,
+.contacts-stack a:hover,
+.contacts-stack a:focus,
+.contacts-stack a:active {
   color: var(--beige);
   text-decoration: none;
   text-underline-offset: 0;
@@ -904,17 +874,11 @@ body {
   transition: opacity 0.3s ease;
 }
 
-.contacts-info a:hover { opacity: 0.7; }
+.contacts-stack a:hover { opacity: 0.7; }
 
 /* ==================================
    АДАПТИВ
 ================================== */
-@media (max-width: 640px) {
-  .contacts-info { font-size: 0.82rem; }
-  .contacts-layout { gap: 12px; }
-  .contact-column { gap: 6px; }
-}
-
 @media (max-width: 480px) {
   .names { font-size: clamp(1.9rem, 10.8vw, 3.6rem); }
 
@@ -933,10 +897,6 @@ body {
   .love-arrow.next { right: 1vw; }
 }
 
-@media (max-width: 400px) {
-  .contacts-info { font-size: 0.76rem; }
-}
-
 @media (min-width: 1600px) {
   .names { font-size: 7rem; }
   .date { font-size: 1.75rem; }
@@ -948,13 +908,13 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade, .fade-in, .timing-item, .guest-field, .divider, .love-slide, .love-reveal, body {
+  .fade, .fade-in, .timing-item, .guest-field, .divider, .love-slide, body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     transform: none !important;
     filter: none !important;
   }
-  .fade, .fade-in, .timing-item, .guest-field, .love-slide, .love-reveal, body { opacity: 1 !important; }
+  .fade, .fade-in, .timing-item, .guest-field, .love-slide, body { opacity: 1 !important; }
   .divider { opacity: 0.45 !important; }
 }
 </style>
@@ -1096,10 +1056,10 @@ body {
     </div>
   </section>
 
-  <!-- СЕКЦИЯ 4: LOVE STORY -->
+  <!-- СЕКЦИЯ 4: LOVE STORY (без анимации появления) -->
   <section class="section section--love">
     <div class="content content--love">
-      <div class="love-slider-wrapper love-reveal">
+      <div class="love-slider-wrapper">
         <button class="love-arrow prev" aria-label="Предыдущее фото">‹</button>
         <div class="love-gallery">
           <div class="love-slide"><img src="./2026-12-12 16.10.58.jpg" alt="Love Story 1" loading="lazy"></div>
@@ -1194,18 +1154,11 @@ body {
   <section class="section section--contacts">
     <div class="content content--contacts">
       <h2 class="contacts-head fade-in">Контакты</h2>
-      <div class="contacts-info contacts-layout fade-in delay-1">
+      <div class="contacts-stack fade-in delay-1">
         <p class="contacts-prompt">Если у вас возникнут вопросы,<br>свяжитесь с нами:</p>
-        <div class="contacts-details">
-          <div class="contact-column">
-            <span class="contact-name">Екатерина</span>
-            <a href="tel:+79685458256">+7 968 545-82-56</a>
-          </div>
-          <div class="contact-column">
-            <span class="contact-name">Telegram</span>
-            <a href="https://t.me/Katrinpel" target="_blank" rel="noopener noreferrer">@Katrinpel</a>
-          </div>
-        </div>
+        <p class="contact-name">Екатерина</p>
+        <a href="tel:+79685458256">+7 968 545-82-56</a>
+        <a href="https://t.me/Katrinpel" target="_blank" rel="noopener noreferrer">@Katrinpel</a>
       </div>
     </div>
   </section>
@@ -1213,7 +1166,7 @@ body {
 </main>
 
 <script>
-// Появление только при полной видимости (для текста)
+// Появление текста только при полной видимости, медленно и плавно
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -1229,21 +1182,6 @@ const revealObserver = new IntersectionObserver(
 document.querySelectorAll(
   '.fade, .fade-in, .divider, .timing-item, .guest-field'
 ).forEach((element) => revealObserver.observe(element));
-
-// Отдельный мягкий показ для крупных блоков (слайдер Love Story)
-const softObserver = new IntersectionObserver(
-  (entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-
-document.querySelectorAll('.love-reveal').forEach((element) => softObserver.observe(element));
 
 // Слайдер Love Story: точное позиционирование по индексу + зацикливание
 const loveGallery = document.querySelector('.love-gallery');
