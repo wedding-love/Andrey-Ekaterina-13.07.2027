@@ -17,8 +17,8 @@
   --light-bg: #f7f1f1;
   --love-bg: #e6d1b6;
   --soft-shadow: 0 1px 14px rgba(255, 255, 255, 0.30);
-  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-slow: 2.6s;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-soft: 2.2s;
 }
 
 *,
@@ -53,12 +53,12 @@ body {
   background-color: #1a1113;
 }
 
-/* Первая секция: текст прижат к самому низу блока */
+/* Первая секция: текст у верхнего края блока */
 .section--one {
   min-height: 100vh;
-  align-items: flex-end;
-  padding-top: clamp(40px, 8vh, 80px);
-  padding-bottom: clamp(28px, 6vh, 70px);
+  align-items: flex-start;
+  padding-top: clamp(16px, 4vh, 44px);
+  padding-bottom: clamp(40px, 8vh, 80px);
 }
 
 /* ==================================
@@ -108,7 +108,7 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН — жирнее, у нижнего края
+   ГЛАВНЫЙ ЭКРАН — верх блока, жирный
 ================================== */
 .content--one {
   color: var(--brown);
@@ -121,17 +121,9 @@ body {
   letter-spacing: clamp(0.24em, 0.65vw, 0.65em);
 }
 
-.content--one .names {
-  font-weight: 700;
-}
-
-.content--one .names .amp {
-  font-weight: 700;
-}
-
-.content--one .date {
-  font-weight: 600;
-}
+.content--one .names { font-weight: 700; }
+.content--one .names .amp { font-weight: 700; }
+.content--one .date { font-weight: 600; }
 
 .content--one .wedding-day,
 .content--one .names,
@@ -143,33 +135,28 @@ body {
 }
 
 /* ==================================
-   АНИМАЦИИ: медленно, плавно, эффектно
+   ЕДИНАЯ МЯГКАЯ АНИМАЦИЯ ДЛЯ ВСЕГО ТЕКСТА
 ================================== */
-.fade,
-.fade-in,
-.divider {
+.reveal {
   opacity: 0;
-  transform: translate3d(0, 40px, 0);
-  filter: blur(2px);
+  transform: translate3d(0, 22px, 0);
+  filter: blur(3px);
   transition:
-    opacity var(--dur-slow) var(--ease-slow),
-    transform var(--dur-slow) var(--ease-slow),
-    filter var(--dur-slow) var(--ease-slow);
+    opacity var(--dur-soft) var(--ease-soft),
+    transform var(--dur-soft) var(--ease-soft),
+    filter var(--dur-soft) var(--ease-soft);
   will-change: opacity, transform, filter;
-  text-shadow: var(--soft-shadow);
 }
 
-.fade.visible,
-.fade-in.visible,
-.divider.visible {
+.reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   filter: blur(0);
 }
 
-.delay-1 { transition-delay: 0.18s; }
-.delay-2 { transition-delay: 0.38s; }
-.delay-3 { transition-delay: 0.58s; }
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
 
 /* ==================================
    ПЕРВАЯ СЕКЦИЯ (типографика)
@@ -181,8 +168,9 @@ body {
   letter-spacing: clamp(0.22em, 0.6vw, 0.6em);
   text-transform: uppercase;
   padding-left: clamp(0.22em, 0.6vw, 0.6em);
-  transition-delay: 0.5s;
   line-height: 1.4;
+  transition-delay: 0.3s;
+  text-shadow: var(--soft-shadow);
 }
 
 .names {
@@ -198,8 +186,9 @@ body {
   align-items: baseline;
   justify-content: center;
   gap: 0.25em;
-  transition-delay: 1.1s;
   max-width: 100%;
+  transition-delay: 0.7s;
+  text-shadow: var(--soft-shadow);
 }
 
 .names .amp {
@@ -218,14 +207,17 @@ body {
   background: currentColor;
   border: 0;
   outline: 0;
-  text-shadow: none;
   flex-shrink: 0;
   opacity: 0;
-  transform: translate3d(0, 30px, 0);
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--dur-soft) var(--ease-soft),
+    transform var(--dur-soft) var(--ease-soft);
+  transition-delay: 1s;
   backface-visibility: hidden;
 }
 
-.divider.visible {
+.divider.is-visible {
   opacity: 0.45;
   transform: translate3d(0, 0, 0);
 }
@@ -236,8 +228,9 @@ body {
   font-size: clamp(1.05rem, 3.4vw, 1.75rem);
   letter-spacing: clamp(0.22em, 0.55vw, 0.48em);
   padding-left: clamp(0.22em, 0.55vw, 0.48em);
-  transition-delay: 1.7s;
   line-height: 1.4;
+  transition-delay: 1.25s;
+  text-shadow: var(--soft-shadow);
 }
 
 /* ==================================
@@ -258,6 +251,7 @@ body {
   line-height: 1.15;
   letter-spacing: 0.01em;
   margin-bottom: clamp(6px, 1.4vh, 18px);
+  text-shadow: var(--soft-shadow);
 }
 
 .invite-text {
@@ -267,6 +261,7 @@ body {
   line-height: 1.75;
   letter-spacing: 0.02em;
   max-width: 34em;
+  text-shadow: var(--soft-shadow);
 }
 
 /* КАЛЕНДАРЬ */
@@ -356,6 +351,7 @@ body {
   line-height: 1.15;
   letter-spacing: 0.01em;
   margin-bottom: clamp(8px, 1.8vh, 20px);
+  text-shadow: var(--soft-shadow);
 }
 
 .timing-list {
@@ -371,20 +367,13 @@ body {
   display: flex;
   align-items: center;
   gap: clamp(14px, 3.4vw, 30px);
-  opacity: 0;
-  transform: translate3d(0, 40px, 0);
-  transition:
-    opacity var(--dur-slow) var(--ease-slow),
-    transform var(--dur-slow) var(--ease-slow);
-  will-change: opacity, transform;
   text-shadow: var(--soft-shadow);
 }
 
-.timing-item.visible { opacity: 1; transform: translate3d(0, 0, 0); }
-.timing-item:nth-child(1) { transition-delay: 0.08s; }
-.timing-item:nth-child(2) { transition-delay: 0.16s; }
-.timing-item:nth-child(3) { transition-delay: 0.24s; }
-.timing-item:nth-child(4) { transition-delay: 0.32s; }
+.timing-item:nth-child(1) { transition-delay: 0.05s; }
+.timing-item:nth-child(2) { transition-delay: 0.15s; }
+.timing-item:nth-child(3) { transition-delay: 0.25s; }
+.timing-item:nth-child(4) { transition-delay: 0.35s; }
 
 .timing-time {
   font-family: 'Montserrat', sans-serif;
@@ -405,7 +394,7 @@ body {
 }
 
 /* ==================================
-   ЧЕТВЁРТАЯ СЕКЦИЯ (LOVE STORY) — без анимации появления
+   ЧЕТВЁРТАЯ СЕКЦИЯ (LOVE STORY) — без анимации
 ================================== */
 .section--love {
   width: 100%;
@@ -525,6 +514,7 @@ body {
   font-size: clamp(2rem, 6.6vw, 4rem);
   line-height: 1.1;
   letter-spacing: 0.01em;
+  text-shadow: var(--soft-shadow);
 }
 
 .location-address {
@@ -538,6 +528,7 @@ body {
   max-width: 520px;
   text-align: center;
   text-wrap: balance;
+  text-shadow: var(--soft-shadow);
 }
 
 .location-photo {
@@ -566,7 +557,12 @@ body {
   backdrop-filter: blur(6px);
   padding: 0.7em 1.5em;
   border-radius: 999px;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    opacity var(--dur-soft) var(--ease-soft),
+    transform var(--dur-soft) var(--ease-soft),
+    filter var(--dur-soft) var(--ease-soft);
   cursor: pointer;
 }
 
@@ -599,6 +595,7 @@ body {
   font-size: clamp(2.5rem, 7.5vw, 4.6rem);
   line-height: 1.08;
   color: var(--beige);
+  text-shadow: var(--soft-shadow);
 }
 
 .dresscode-text {
@@ -609,6 +606,7 @@ body {
   line-height: 1.85;
   letter-spacing: 0.015em;
   color: var(--beige);
+  text-shadow: var(--soft-shadow);
 }
 
 .dresscode-palette-image {
@@ -642,6 +640,7 @@ body {
   font-size: clamp(2.5rem, 7.5vw, 4rem);
   line-height: 1.1;
   margin-bottom: 20px;
+  text-shadow: var(--soft-shadow);
 }
 
 .wishes-text {
@@ -650,6 +649,7 @@ body {
   font-size: clamp(1rem, 2.5vw, 1.2rem);
   line-height: 1.8;
   color: var(--brown);
+  text-shadow: var(--soft-shadow);
 }
 
 /* ==================================
@@ -678,6 +678,7 @@ body {
   font-size: clamp(2.5rem, 7.5vw, 4rem);
   line-height: 1.1;
   color: var(--beige);
+  text-shadow: var(--soft-shadow);
 }
 
 .guest-intro {
@@ -687,6 +688,7 @@ body {
   line-height: 1.75;
   color: var(--beige);
   margin-bottom: 10px;
+  text-shadow: var(--soft-shadow);
 }
 
 .guest-form {
@@ -706,17 +708,6 @@ body {
   color: var(--beige);
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  opacity: 0;
-  transform: translate3d(0, 40px, 0);
-  transition:
-    opacity var(--dur-slow) var(--ease-slow),
-    transform var(--dur-slow) var(--ease-slow);
-  will-change: opacity, transform;
-}
-
-.guest-field.visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 .guest-field > label,
@@ -727,6 +718,7 @@ body {
   font-weight: 300;
   line-height: 1.5;
   color: var(--beige);
+  text-shadow: var(--soft-shadow);
 }
 
 .guest-input,
@@ -797,8 +789,13 @@ body {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.35s ease, color 0.35s ease;
   margin-top: 10px;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    opacity var(--dur-soft) var(--ease-soft),
+    transform var(--dur-soft) var(--ease-soft),
+    filter var(--dur-soft) var(--ease-soft);
 }
 
 .guest-submit:hover,
@@ -831,9 +828,9 @@ body {
   line-height: 1.1;
   color: var(--beige);
   margin-bottom: 20px;
+  text-shadow: var(--soft-shadow);
 }
 
-/* Всё в столбик: текст → имя → номер → Telegram */
 .contacts-stack {
   display: flex;
   flex-direction: column;
@@ -845,6 +842,7 @@ body {
   font-weight: 300;
   line-height: 1.75;
   color: var(--beige);
+  text-shadow: var(--soft-shadow);
 }
 
 .contacts-prompt {
@@ -858,7 +856,6 @@ body {
   white-space: nowrap;
 }
 
-/* Убираем подчёркивание у контактов */
 .contacts-stack a,
 .contacts-stack a:link,
 .contacts-stack a:visited,
@@ -908,13 +905,22 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade, .fade-in, .timing-item, .guest-field, .divider, .love-slide, body {
+  .reveal,
+  .timing-item,
+  .guest-field,
+  .divider,
+  .love-slide,
+  body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     transform: none !important;
     filter: none !important;
   }
-  .fade, .fade-in, .timing-item, .guest-field, .love-slide, body { opacity: 1 !important; }
+  .reveal,
+  .timing-item,
+  .guest-field,
+  .love-slide,
+  body { opacity: 1 !important; }
   .divider { opacity: 0.45 !important; }
 }
 </style>
@@ -928,14 +934,14 @@ body {
   <section class="section section--one">
     <div class="section__bg bg-one"></div>
     <div class="content content--one">
-      <div class="fade wedding-day">Wedding day</div>
-      <h1 class="fade names">
+      <div class="reveal wedding-day">Wedding day</div>
+      <h1 class="reveal names">
         <span>Андрей</span>
         <span class="amp">и</span>
         <span>Екатерина</span>
       </h1>
       <div class="divider"></div>
-      <div class="fade date">13.07.2027</div>
+      <div class="reveal date">13.07.2027</div>
     </div>
   </section>
 
@@ -943,14 +949,14 @@ body {
   <section class="section section--two">
     <div class="section__bg bg-two"></div>
     <div class="content content--two">
-      <p class="invite-head fade-in">Дорогие друзья и родные!</p>
-      <p class="invite-text fade-in delay-1">
+      <p class="invite-head reveal">Дорогие друзья и родные!</p>
+      <p class="invite-text reveal delay-1">
         В нашей жизни скоро наступит самый светлый и трепетный день —
         день, когда мы станем семьёй, и нам очень хочется разделить его с вами.
       </p>
 
       <!-- КАЛЕНДАРЬ -->
-      <div class="calendar fade-in delay-2">
+      <div class="calendar reveal delay-2">
         <div class="cal-header">
           <span class="cal-line"></span>
           <span class="cal-month">ИЮЛЬ</span>
@@ -980,21 +986,21 @@ body {
   <section class="section section--three">
     <div class="section__bg bg-three"></div>
     <div class="content content--three">
-      <h2 class="timing-head fade-in">Тайминг дня</h2>
+      <h2 class="timing-head reveal">Тайминг дня</h2>
       <div class="timing-list">
-        <div class="timing-item">
+        <div class="timing-item reveal">
           <span class="timing-time">14:00</span>
           <span class="timing-event">Сбор гостей</span>
         </div>
-        <div class="timing-item">
+        <div class="timing-item reveal">
           <span class="timing-time">14:30</span>
           <span class="timing-event">Церемония</span>
         </div>
-        <div class="timing-item">
+        <div class="timing-item reveal">
           <span class="timing-time">16:00</span>
           <span class="timing-event">Банкет</span>
         </div>
-        <div class="timing-item">
+        <div class="timing-item reveal">
           <span class="timing-time">21:00</span>
           <span class="timing-event">Завершение<br>вечера</span>
         </div>
@@ -1006,22 +1012,22 @@ body {
   <section class="section section--four">
     <div class="section__bg bg-four"></div>
     <div class="content content--four">
-      <h2 class="location-head fade-in">Локация</h2>
-      <p class="location-address fade-in delay-1">
+      <h2 class="location-head reveal">Локация</h2>
+      <p class="location-address reveal delay-1">
         Загородная площадка «Шервуд»<br>
         Московская область, Пушкинский район,<br>
         деревня Герасимиха, территория Раздолье, дом 5<br>
         Координаты: 56°13'28.9'N, 37°46'59.1"Е
       </p>
       <img
-        class="location-photo fade-in delay-2"
+        class="location-photo reveal delay-2"
         src="./2026-12-12 15.21.10.jpg"
         alt="Фото локации Шервуд"
         loading="lazy"
       >
       <a
-        class="location-btn fade-in delay-3"
-        href="https://www.google.com/maps/search/?api=1&query=56.224694,37.783083"
+        class="location-btn reveal delay-3"
+        href="https://yandex.by/maps/org/shervud/3894290591/?ll=37.784301%2C56.223231&z=16"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -1033,12 +1039,12 @@ body {
   <!-- СЕКЦИЯ 6: ДРЕСС-КОД -->
   <section class="section section--five">
     <div class="content content--five">
-      <h2 class="dresscode-head fade-in">Дресс-код</h2>
-      <p class="dresscode-text fade-in delay-1">
+      <h2 class="dresscode-head reveal">Дресс-код</h2>
+      <p class="dresscode-text reveal delay-1">
         Мы будем очень счастливы, если вы поддержите атмосферу нашего праздника и выберете наряды в теплой, уютной гамме. Для нас идеально подойдут оттенки шоколада, благородного коричневого, нежного молочного и мягкого бежевого.
       </p>
       <img
-        class="dresscode-palette-image fade-in delay-2"
+        class="dresscode-palette-image reveal delay-2"
         src="./дресс-код.png"
         alt="Цветовая палитра дресс-кода свадьбы"
         loading="lazy"
@@ -1049,8 +1055,8 @@ body {
   <!-- СЕКЦИЯ 7: ПОЖЕЛАНИЯ -->
   <section class="section section--wishes">
     <div class="content content--wishes">
-      <h2 class="wishes-head fade-in">Пожелания</h2>
-      <p class="wishes-text fade-in delay-1">
+      <h2 class="wishes-head reveal">Пожелания</h2>
+      <p class="wishes-text reveal delay-1">
         Главный подарок для нас — ваше присутствие! А если захотите порадовать чем-то ещё, с вас креатив на сцене. Остальное по желанию, но конверт мы точно не потеряем.
       </p>
     </div>
@@ -1076,19 +1082,19 @@ body {
   <!-- СЕКЦИЯ 8: АНКЕТА ГОСТЯ -->
   <section class="section section--guest">
     <div class="content content--guest">
-      <h2 class="guest-head fade-in">Анкета гостя</h2>
-      <p class="guest-intro fade-in delay-1">
+      <h2 class="guest-head reveal">Анкета гостя</h2>
+      <p class="guest-intro reveal delay-1">
         Пожалуйста, ответьте на несколько вопросов до <strong>01.03.2027</strong>,
         чтобы мы могли подготовиться к празднику.
       </p>
 
       <form class="guest-form">
-        <div class="guest-field">
+        <div class="guest-field reveal">
           <label for="guest-name">Ваше имя и фамилия</label>
           <input class="guest-input" id="guest-name" name="guest-name" type="text" placeholder="Имя и фамилия" autocomplete="name" required>
         </div>
 
-        <div class="guest-field" role="group" aria-labelledby="q-attendance">
+        <div class="guest-field reveal" role="group" aria-labelledby="q-attendance">
           <p class="guest-question" id="q-attendance">Сможете ли вы присутствовать на нашей свадьбе?</p>
           <div class="guest-options">
             <label class="guest-option"><input type="radio" name="attendance" value="Буду с радостью" required> Да, с радостью буду!</label>
@@ -1096,7 +1102,7 @@ body {
           </div>
         </div>
 
-        <div class="guest-field" role="group" aria-labelledby="q-drinks">
+        <div class="guest-field reveal" role="group" aria-labelledby="q-drinks">
           <p class="guest-question" id="q-drinks">Какие напитки вы предпочитаете?</p>
           <div class="guest-options">
             <label class="guest-option"><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
@@ -1108,7 +1114,7 @@ body {
           </div>
         </div>
 
-        <div class="guest-field" role="group" aria-labelledby="q-hotdish">
+        <div class="guest-field reveal" role="group" aria-labelledby="q-hotdish">
           <p class="guest-question" id="q-hotdish">Что предпочитаете на горячее?</p>
           <div class="guest-options">
             <label class="guest-option"><input type="radio" name="hotdish" value="Мясо"> Мясо</label>
@@ -1116,12 +1122,12 @@ body {
           </div>
         </div>
 
-        <div class="guest-field">
+        <div class="guest-field reveal">
           <label for="restrictions">Есть ли ограничения в еде? Например, аллергия</label>
           <textarea class="guest-textarea" id="restrictions" name="restrictions" placeholder="Напишите, если есть аллергия или другие ограничения"></textarea>
         </div>
 
-        <div class="guest-field" role="group" aria-labelledby="q-transfer">
+        <div class="guest-field reveal" role="group" aria-labelledby="q-transfer">
           <p class="guest-question" id="q-transfer">Нужен ли трансфер?</p>
           <div class="guest-options">
             <label class="guest-option"><input type="radio" name="transfer" value="Да"> Да</label>
@@ -1129,7 +1135,7 @@ body {
           </div>
         </div>
 
-        <div class="guest-field" role="group" aria-labelledby="q-car">
+        <div class="guest-field reveal" role="group" aria-labelledby="q-car">
           <p class="guest-question" id="q-car">Приедете на машине?</p>
           <div class="guest-options">
             <label class="guest-option"><input type="radio" name="car" value="Да, нужно место на парковке"> Да, нужно место на парковке</label>
@@ -1137,7 +1143,7 @@ body {
           </div>
         </div>
 
-        <div class="guest-field" role="group" aria-labelledby="q-guesthouse">
+        <div class="guest-field reveal" role="group" aria-labelledby="q-guesthouse">
           <p class="guest-question" id="q-guesthouse">Остановитесь ли вы после банкета в гостевом домике для продолжения вечеринки?</p>
           <div class="guest-options">
             <label class="guest-option"><input type="radio" name="guesthouse" value="Да"> Да</label>
@@ -1145,7 +1151,7 @@ body {
           </div>
         </div>
 
-        <button class="guest-submit" type="submit">Отправить</button>
+        <button class="guest-submit reveal" type="submit">Отправить</button>
       </form>
     </div>
   </section>
@@ -1153,8 +1159,8 @@ body {
   <!-- СЕКЦИЯ 9: КОНТАКТЫ -->
   <section class="section section--contacts">
     <div class="content content--contacts">
-      <h2 class="contacts-head fade-in">Контакты</h2>
-      <div class="contacts-stack fade-in delay-1">
+      <h2 class="contacts-head reveal">Контакты</h2>
+      <div class="contacts-stack reveal delay-1">
         <p class="contacts-prompt">Если у вас возникнут вопросы,<br>свяжитесь с нами:</p>
         <p class="contact-name">Екатерина</p>
         <a href="tel:+79685458256">+7 968 545-82-56</a>
@@ -1166,22 +1172,22 @@ body {
 </main>
 
 <script>
-// Появление текста только при полной видимости, медленно и плавно
+// Единая мягкая анимация появления для всего текста
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.98) {
-        entry.target.classList.add('visible');
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
     });
   },
-  { threshold: [0.98] }
+  { threshold: 0.2, rootMargin: '0px 0px -2% 0px' }
 );
 
-document.querySelectorAll(
-  '.fade, .fade-in, .divider, .timing-item, .guest-field'
-).forEach((element) => revealObserver.observe(element));
+document.querySelectorAll('.reveal, .divider').forEach((element) => {
+  revealObserver.observe(element);
+});
 
 // Слайдер Love Story: точное позиционирование по индексу + зацикливание
 const loveGallery = document.querySelector('.love-gallery');
