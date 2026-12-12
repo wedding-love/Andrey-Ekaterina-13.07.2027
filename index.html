@@ -109,7 +109,7 @@ body {
 ================================== */
 .content--one {
   color: var(--brown);
-  transform: translateY(18vh); 
+  transform: translateY(24vh); 
 }
 
 /* ==================================
@@ -500,8 +500,8 @@ body {
 .location-address {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  font-size: clamp(0.85rem, 2vw, 1rem);
-  letter-spacing: 0.1em;
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  letter-spacing: 0.085em;
   line-height: 1.65;
   opacity: 0.9;
   margin: 0 auto;
@@ -512,7 +512,7 @@ body {
 
 .location-photo {
   display: block;
-  width: clamp(220px, 62vw, 360px);
+  width: clamp(200px, 56vw, 325px);
   max-width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -811,14 +811,14 @@ body {
    АДАПТИВ
 ================================== */
 @media (max-width: 480px) {
-  .content--one { transform: translateY(12vh); }
+  .content--one { transform: translateY(17vh); }
   .names { font-size: clamp(1.9rem, 10.8vw, 3.6rem); }
   .guest-form { gap: 42px; }
   .guest-field { gap: 22px; }
   .guest-options { gap: 16px; }
   .love-slide { flex: 0 0 62vw; max-width: 230px; }
   .section--four { min-height: 100vh; }
-  .location-photo { width: min(78vw, 340px); }
+  .location-photo { width: min(72vw, 310px); }
   .love-arrow { font-size: 1.8rem; }
   .love-arrow.prev { left: 1vw; }
   .love-arrow.next { right: 1vw; }
@@ -903,25 +903,6 @@ body {
     </div>
   </section>
 
-  <!-- СЕКЦИЯ 4: LOVE STORY -->
-  <section class="section section--love">
-    <div class="content content--love">
-      <h2 class="love-head fade-in">Love Story</h2>
-      
-      <div class="love-slider-wrapper fade-in delay-1">
-        <button class="love-arrow prev" aria-label="Предыдущее фото">‹</button>
-        <div class="love-gallery">
-          <div class="love-slide"><img src="./2026-12-12 16.10.58.jpg" alt="Love Story 1" loading="lazy"></div>
-          <div class="love-slide"><img src="./2026-12-12 16.11.03.jpg" alt="Love Story 2" loading="lazy"></div>
-          <div class="love-slide"><img src="./2026-12-12 16.11.07.jpg" alt="Love Story 3" loading="lazy"></div>
-          <div class="love-slide"><img src="./2026-12-12 16.11.11.jpg" alt="Love Story 4" loading="lazy"></div>
-          <div class="love-slide"><img src="./2026-12-12 16.11.16.jpg" alt="Love Story 5" loading="lazy"></div>
-        </div>
-        <button class="love-arrow next" aria-label="Следующее фото">›</button>
-      </div>
-    </div>
-  </section>
-
   <!-- СЕКЦИЯ 3: ТАЙМИНГ ДНЯ -->
   <section class="section section--three">
     <div class="section__bg bg-three"></div>
@@ -999,6 +980,25 @@ body {
       <p class="wishes-text fade-in delay-1">
         Главный подарок для нас — ваше присутствие! А если захотите порадовать чем-то ещё, с вас креатив на сцене. Остальное по желанию, но конверт мы точно не потеряем.
       </p>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 4: LOVE STORY -->
+  <section class="section section--love">
+    <div class="content content--love">
+      <h2 class="love-head fade-in">Love Story</h2>
+      
+      <div class="love-slider-wrapper fade-in delay-1">
+        <button class="love-arrow prev" aria-label="Предыдущее фото">‹</button>
+        <div class="love-gallery">
+          <div class="love-slide"><img src="./2026-12-12 16.10.58.jpg" alt="Love Story 1" loading="lazy"></div>
+          <div class="love-slide"><img src="./2026-12-12 16.11.03.jpg" alt="Love Story 2" loading="lazy"></div>
+          <div class="love-slide"><img src="./2026-12-12 16.11.07.jpg" alt="Love Story 3" loading="lazy"></div>
+          <div class="love-slide"><img src="./2026-12-12 16.11.11.jpg" alt="Love Story 4" loading="lazy"></div>
+          <div class="love-slide"><img src="./2026-12-12 16.11.16.jpg" alt="Love Story 5" loading="lazy"></div>
+        </div>
+        <button class="love-arrow next" aria-label="Следующее фото">›</button>
+      </div>
     </div>
   </section>
 
@@ -1084,7 +1084,7 @@ body {
     <div class="content content--contacts">
       <h2 class="contacts-head fade-in">Контакты</h2>
       <div class="contacts-info fade-in delay-1">
-        <p>Если у вас возникнут вопросы, свяжитесь с нами:</p>
+        <p>Если у вас возникнут вопросы,<br>свяжитесь с нами:</p>
         <br>
         <p>Екатерина</p>
         <p><a href="tel:+79685458256">+7 968 545-82-56</a></p>
