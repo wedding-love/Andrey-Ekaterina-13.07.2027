@@ -15,6 +15,7 @@
   --brown: #52281a;
   --beige: #e0cfb5;
   --light-bg: #f7f1f1;
+  --love-bg: #e6d1b6;
   --soft-shadow: 0 1px 14px rgba(255, 255, 255, 0.30);
 }
 
@@ -79,16 +80,17 @@ body {
   background-color: var(--brown); 
 }
 
+/* Тайминг: новый фон */
 .bg-three {
-  background-image: url('./цветок.png');
+  background-image: url('./Изображение 3.jpeg');
   background-color: var(--beige); 
 }
 
-/* Локация: фон чуть растянут */
+/* Локация: фон растянут вверх */
 .bg-four {
   background-image: url('./Винтажная кремово-коричневая рамка.png');
-  background-size: 110% 110%;
-  background-position: center;
+  background-size: 100% 115%;
+  background-position: center top;
 }
 
 .content {
@@ -374,7 +376,7 @@ body {
    ЧЕТВЁРТАЯ СЕКЦИЯ (LOVE STORY)
 ================================== */
 .section--love {
-  background-color: var(--beige);
+  background-color: var(--love-bg);
   color: var(--brown);
   padding: 60px 0;
 }
@@ -391,15 +393,15 @@ body {
   font-style: italic;
   font-weight: 400;
   font-size: clamp(2.5rem, 7.5vw, 4rem);
-  margin-bottom: 10px;
+  margin-bottom: 30px;
 }
 
-.love-text {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 300;
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
-  margin-bottom: 30px;
-  padding: 0 20px;
+/* Обертка для слайдера и стрелок */
+.love-slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
 }
 
 .love-gallery {
@@ -411,6 +413,7 @@ body {
   width: 100%;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  scroll-behavior: smooth;
 }
 
 .love-gallery::-webkit-scrollbar {
@@ -444,6 +447,30 @@ body {
   pointer-events: none;
 }
 
+/* Тонкие стрелки */
+.love-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: var(--brown);
+  cursor: pointer;
+  z-index: 10;
+  padding: 10px;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.love-arrow:hover {
+  opacity: 1;
+}
+
+.love-arrow.prev { left: 2vw; }
+.love-arrow.next { right: 2vw; }
+
 /* ==================================
    ПЯТАЯ СЕКЦИЯ (ЛОКАЦИЯ)
 ================================== */
@@ -452,6 +479,9 @@ body {
   max-width: 780px;
   gap: clamp(8px, 1.6vh, 18px);
   margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .location-head {
@@ -463,6 +493,7 @@ body {
   letter-spacing: 0.01em;
 }
 
+/* Текст сжат к центру */
 .location-address {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
@@ -472,6 +503,8 @@ body {
   opacity: 0.9;
   margin-top: -2px;
   margin-bottom: clamp(4px, 1vh, 10px);
+  max-width: 500px;
+  text-align: center;
 }
 
 .location-photo {
@@ -485,11 +518,12 @@ body {
   margin: 0 auto;
 }
 
+/* Кнопка уменьшена */
 .location-btn {
   display: inline-block;
   font-family: 'Montserrat', sans-serif;
   font-weight: 400;
-  font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+  font-size: clamp(0.7rem, 2.2vw, 0.85rem);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   text-decoration: none;
@@ -498,7 +532,7 @@ body {
   background-color: rgba(255, 255, 255, 0.25);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  padding: 0.8em 1.8em;
+  padding: 0.7em 1.5em;
   border-radius: 999px;
   transition: background-color 0.4s ease, color 0.4s ease;
   cursor: pointer;
@@ -558,7 +592,7 @@ body {
    СЕДЬМАЯ СЕКЦИЯ (ПОЖЕЛАНИЯ)
 ================================== */
 .section--wishes {
-  background-color: var(--light-bg);
+  background-color: var(--beige);
   color: var(--brown);
   padding: clamp(60px, 10vh, 100px) clamp(20px, 6vw, 60px);
 }
@@ -626,7 +660,7 @@ body {
 .guest-form {
   display: flex;
   flex-direction: column;
-  gap: 35px;
+  gap: 40px; /* Увеличенный отступ между вопросами */
   width: 100%;
   text-align: left;
 }
@@ -634,7 +668,7 @@ body {
 .guest-field {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px; /* Увеличенный отступ между вопросом и вариантами */
   width: 100%;
   color: var(--beige);
   font-family: 'Montserrat', sans-serif;
@@ -676,7 +710,7 @@ body {
 .guest-options {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px; /* Увеличенный отступ между вариантами */
   padding-top: 5px;
 }
 
@@ -776,10 +810,12 @@ body {
 @media (max-width: 480px) {
   .content--one { transform: translateY(12vh); }
   .names { font-size: clamp(1.9rem, 10.8vw, 3.6rem); }
-  .guest-form { gap: 28px; }
-  .guest-field { gap: 12px; }
-  .guest-options { gap: 12px; }
+  .guest-form { gap: 30px; }
+  .guest-field { gap: 16px; }
   .love-slide { flex: 0 0 75vw; }
+  .love-arrow { font-size: 1.8rem; }
+  .love-arrow.prev { left: 1vw; }
+  .love-arrow.next { right: 1vw; }
 }
 
 @media (min-width: 1600px) {
@@ -891,14 +927,17 @@ body {
   <section class="section section--love">
     <div class="content content--love">
       <h2 class="love-head fade-in">Love Story</h2>
-      <p class="love-text fade-in delay-1">Наша маленькая вселенная</p>
       
-      <div class="love-gallery fade-in delay-2">
-        <div class="love-slide"><img src="./2026-12-12 16.10.58.jpg" alt="Love Story 1" loading="lazy"></div>
-        <div class="love-slide"><img src="./2026-12-12 16.11.03.jpg" alt="Love Story 2" loading="lazy"></div>
-        <div class="love-slide"><img src="./2026-12-12 16.11.07.jpg" alt="Love Story 3" loading="lazy"></div>
-        <div class="love-slide"><img src="./2026-12-12 16.11.11.jpg" alt="Love Story 4" loading="lazy"></div>
-        <div class="love-slide"><img src="./2026-12-12 16.11.16.jpg" alt="Love Story 5" loading="lazy"></div>
+      <div class="love-slider-wrapper fade-in delay-1">
+        <button class="love-arrow prev" aria-label="Предыдущее фото">‹</button>
+        <div class="love-gallery">
+          <div class="love-slide"><img src="./2026-12-12 16.10.58.jpg" alt="Love Story 1" loading="lazy"></div>
+          <div class="love-slide"><img src="./2026-12-12 16.11.03.jpg" alt="Love Story 2" loading="lazy"></div>
+          <div class="love-slide"><img src="./2026-12-12 16.11.07.jpg" alt="Love Story 3" loading="lazy"></div>
+          <div class="love-slide"><img src="./2026-12-12 16.11.11.jpg" alt="Love Story 4" loading="lazy"></div>
+          <div class="love-slide"><img src="./2026-12-12 16.11.16.jpg" alt="Love Story 5" loading="lazy"></div>
+        </div>
+        <button class="love-arrow next" aria-label="Следующее фото">›</button>
       </div>
     </div>
   </section>
@@ -936,7 +975,7 @@ body {
     <div class="content content--five">
       <h2 class="dresscode-head fade-in">Дресс-код</h2>
       <p class="dresscode-text fade-in delay-1">
-        Дорогие гости! Мы будем очень счастливы, если вы поддержите атмосферу нашего праздника и выберете наряды в теплой, уютной гамме. Для нас идеально подойдут оттенки шоколада, благородного коричневого, нежного молочного и мягкого бежевого.
+        Мы будем очень счастливы, если вы поддержите атмосферу нашего праздника и выберете наряды в теплой, уютной гамме. Для нас идеально подойдут оттенки шоколада, благородного коричневого, нежного молочного и мягкого бежевого.
       </p>
       <img
         class="dresscode-palette-image fade-in delay-2"
@@ -952,8 +991,7 @@ body {
     <div class="content content--wishes">
       <h2 class="wishes-head fade-in">Пожелания</h2>
       <p class="wishes-text fade-in delay-1">
-        <strong>ГЛАВНЫЙ ПОДАРОК ДЛЯ НАС — ВАШЕ ПРИСУТСТВИЕ!</strong><br><br>
-        А если захотите порадовать чем-то ещё, с вас креатив на сцене. Остальное по желанию, но конверт мы точно не потеряем.
+        Главный подарок для нас — ваше присутствие! А если захотите порадовать чем-то ещё, с вас креатив на сцене. Остальное по желанию, но конверт мы точно не потеряем.
       </p>
     </div>
   </section>
@@ -1065,14 +1103,17 @@ const revealObserver = new IntersectionObserver(
 );
 
 document.querySelectorAll(
-  '.fade, .fade-in, .divider, .timing-item, .guest-field, .love-gallery'
+  '.fade, .fade-in, .divider, .timing-item, .guest-field, .love-slider-wrapper'
 ).forEach((element) => revealObserver.observe(element));
 
 // Выпуклый слайдер Love Story
 const loveGallery = document.querySelector('.love-gallery');
 const loveSlides = document.querySelectorAll('.love-slide');
+const prevBtn = document.querySelector('.love-arrow.prev');
+const nextBtn = document.querySelector('.love-arrow.next');
 
 if (loveGallery && loveSlides.length > 0) {
+  // Подсветка активного слайда
   const slideObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1085,8 +1126,22 @@ if (loveGallery && loveSlides.length > 0) {
     root: loveGallery,
     threshold: 0.6 
   });
-
   loveSlides.forEach(slide => slideObserver.observe(slide));
+
+  // Работа стрелок
+  const scrollAmount = () => {
+    const slide = loveGallery.querySelector('.love-slide');
+    return slide ? slide.offsetWidth + 20 : 300; // +20 это gap
+  };
+
+  if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => {
+      loveGallery.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', () => {
+      loveGallery.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+    });
+  }
 }
 
 const guestForm = document.querySelector('.guest-form');
