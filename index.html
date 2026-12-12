@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -51,7 +51,11 @@ body {
   background-color: #1a1113;
 }
 
-.section--one { min-height: 100vh; }
+.section--one {
+  min-height: 100vh;
+  align-items: flex-start;
+  padding-top: clamp(16px, 4vh, 44px);
+}
 
 /* ==================================
    ФОНЫ СЕКЦИЙ
@@ -101,15 +105,42 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН
+   ГЛАВНЫЙ ЭКРАН — текст у верхнего края, жирный
 ================================== */
 .content--one {
   color: var(--brown);
-  transform: translateY(24vh);
+  transform: none;
+  margin: 0;
+}
+
+.content--one .wedding-day {
+  font-weight: 600;
+  letter-spacing: clamp(0.22em, 0.6vw, 0.6em);
+}
+
+.content--one .names {
+  font-weight: 600;
+}
+
+.content--one .names .amp {
+  font-weight: 600;
+}
+
+.content--one .date {
+  font-weight: 500;
+}
+
+.content--one .wedding-day,
+.content--one .names,
+.content--one .date {
+  text-shadow:
+    0 2px 22px rgba(255, 255, 255, 0.75),
+    0 0 6px rgba(255, 255, 255, 0.6),
+    0 1px 2px rgba(82, 40, 26, 0.25);
 }
 
 /* ==================================
-   АНИМАЦИИ (появление снизу вверх при полной видимости)
+   АНИМАЦИИ (снизу вверх, при полной видимости)
 ================================== */
 .fade,
 .fade-in,
@@ -377,7 +408,7 @@ body {
   width: 100%;
   min-height: 76vh;
   padding: 0;
-  background: transparent;
+  background-color: #2b1a14;
   color: var(--brown);
   overflow: hidden;
 }
@@ -399,6 +430,20 @@ body {
   align-items: stretch;
   width: 100%;
   height: 100%;
+}
+
+.love-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.love-reveal.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .love-gallery {
@@ -443,7 +488,7 @@ body {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.16);
+  background: rgba(0, 0, 0, 0.2);
   border: 0;
   border-radius: 50%;
   width: 42px;
@@ -455,12 +500,12 @@ body {
   z-index: 10;
   display: grid;
   place-items: center;
-  opacity: 0.8;
+  opacity: 0.85;
   transition: opacity 0.3s ease, background 0.3s ease;
   font-family: 'Montserrat', sans-serif;
 }
 
-.love-arrow:hover { opacity: 1; background: rgba(0, 0, 0, 0.3); }
+.love-arrow:hover { opacity: 1; background: rgba(0, 0, 0, 0.35); }
 .love-arrow.prev { left: 18px; }
 .love-arrow.next { right: 18px; }
 
@@ -801,18 +846,18 @@ body {
 
 .contacts-info {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-size: clamp(0.88rem, 1.8vw, 1.05rem);
   font-weight: 300;
   line-height: 1.7;
   color: var(--beige);
 }
 
-/* Слева текст, справа контакты — на любой ширине */
+/* Слева — обращение, справа — контакты в столбик */
 .contacts-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(8px, 2.5vw, 48px);
+  gap: clamp(12px, 4vw, 48px);
   text-align: left;
 }
 
@@ -823,19 +868,17 @@ body {
 
 .contacts-details {
   display: flex;
-  flex-wrap: nowrap;
-  align-items: baseline;
-  justify-content: flex-start;
-  gap: clamp(6px, 1.8vw, 30px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   min-width: 0;
 }
 
-/* Имя и значение всегда на одной строке */
 .contact-column {
-  display: inline-flex;
+  display: flex;
   flex-direction: row;
   align-items: baseline;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
   white-space: nowrap;
 }
@@ -845,10 +888,18 @@ body {
   white-space: nowrap;
 }
 
-.contacts-info a {
+/* Убираем любое подчёркивание у контактов */
+.contacts-info a,
+.contacts-info a:link,
+.contacts-info a:visited,
+.contacts-info a:hover,
+.contacts-info a:focus,
+.contacts-info a:active {
   color: var(--beige);
   text-decoration: none;
   text-underline-offset: 0;
+  border-bottom: 0;
+  box-shadow: none;
   overflow-wrap: anywhere;
   transition: opacity 0.3s ease;
 }
@@ -859,15 +910,12 @@ body {
    АДАПТИВ
 ================================== */
 @media (max-width: 640px) {
-  .section--contacts { padding-left: 10px; padding-right: 10px; }
-  .contacts-info { font-size: 0.68rem; }
-  .contacts-layout { gap: 8px; }
-  .contacts-details { gap: 8px; }
-  .contact-column { gap: 4px; }
+  .contacts-info { font-size: 0.82rem; }
+  .contacts-layout { gap: 12px; }
+  .contact-column { gap: 6px; }
 }
 
 @media (max-width: 480px) {
-  .content--one { transform: translateY(17vh); }
   .names { font-size: clamp(1.9rem, 10.8vw, 3.6rem); }
 
   .guest-form { gap: 28px; }
@@ -886,7 +934,7 @@ body {
 }
 
 @media (max-width: 400px) {
-  .contacts-info { font-size: 0.6rem; }
+  .contacts-info { font-size: 0.76rem; }
 }
 
 @media (min-width: 1600px) {
@@ -900,13 +948,13 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade, .fade-in, .timing-item, .guest-field, .divider, .love-slide, body {
+  .fade, .fade-in, .timing-item, .guest-field, .divider, .love-slide, .love-reveal, body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     transform: none !important;
     filter: none !important;
   }
-  .fade, .fade-in, .timing-item, .guest-field, .love-slide, body { opacity: 1 !important; }
+  .fade, .fade-in, .timing-item, .guest-field, .love-slide, .love-reveal, body { opacity: 1 !important; }
   .divider { opacity: 0.45 !important; }
 }
 </style>
@@ -1051,7 +1099,7 @@ body {
   <!-- СЕКЦИЯ 4: LOVE STORY -->
   <section class="section section--love">
     <div class="content content--love">
-      <div class="love-slider-wrapper fade-in delay-1">
+      <div class="love-slider-wrapper love-reveal">
         <button class="love-arrow prev" aria-label="Предыдущее фото">‹</button>
         <div class="love-gallery">
           <div class="love-slide"><img src="./2026-12-12 16.10.58.jpg" alt="Love Story 1" loading="lazy"></div>
@@ -1165,7 +1213,7 @@ body {
 </main>
 
 <script>
-// Появление только при полной видимости элемента
+// Появление только при полной видимости (для текста)
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -1181,6 +1229,21 @@ const revealObserver = new IntersectionObserver(
 document.querySelectorAll(
   '.fade, .fade-in, .divider, .timing-item, .guest-field'
 ).forEach((element) => revealObserver.observe(element));
+
+// Отдельный мягкий показ для крупных блоков (слайдер Love Story)
+const softObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+document.querySelectorAll('.love-reveal').forEach((element) => softObserver.observe(element));
 
 // Слайдер Love Story: точное позиционирование по индексу + зацикливание
 const loveGallery = document.querySelector('.love-gallery');
