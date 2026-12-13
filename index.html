@@ -17,8 +17,8 @@
   --light-bg: #f7f1f1;
   --love-bg: #e6d1b6;
   --soft-shadow: 0 1px 14px rgba(255, 255, 255, 0.30);
-  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-soft: 2.2s;
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-soft: 1.9s;
 }
 
 *,
@@ -76,7 +76,15 @@ body {
   height: 100%;
 }
 
-.bg-one { background-image: url('./2026-12-12 15.19.09.jpg'); }
+/* Первый фон затемнён градиентной подложкой (сильнее сверху под текстом) */
+.bg-one {
+  background-image:
+    linear-gradient(180deg,
+      rgba(35, 18, 10, 0.38) 0%,
+      rgba(35, 18, 10, 0.16) 40%,
+      rgba(35, 18, 10, 0.26) 100%),
+    url('./2026-12-12 15.19.09.jpg');
+}
 
 .bg-two {
   background-image: url('./шоколад.png');
@@ -108,10 +116,10 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН — верх блока, жирный
+   ГЛАВНЫЙ ЭКРАН — тёмный текст, контрастный ореол
 ================================== */
 .content--one {
-  color: var(--brown);
+  color: #2e130a;
   transform: none;
   margin: 0;
 }
@@ -129,18 +137,18 @@ body {
 .content--one .names,
 .content--one .date {
   text-shadow:
-    0 2px 22px rgba(255, 255, 255, 0.75),
-    0 0 6px rgba(255, 255, 255, 0.6),
-    0 1px 2px rgba(82, 40, 26, 0.25);
+    0 0 26px rgba(255, 255, 255, 0.70),
+    0 0 10px rgba(255, 255, 255, 0.50),
+    0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 /* ==================================
-   ЕДИНАЯ МЯГКАЯ АНИМАЦИЯ ДЛЯ ВСЕГО ТЕКСТА
+   ЛЁГКАЯ ПЛАВНАЯ АНИМАЦИЯ ДЛЯ ВСЕГО ТЕКСТА
 ================================== */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  filter: blur(3px);
+  transform: translate3d(0, 14px, 0);
+  filter: blur(1.5px);
   transition:
     opacity var(--dur-soft) var(--ease-soft),
     transform var(--dur-soft) var(--ease-soft),
@@ -154,9 +162,9 @@ body {
   filter: blur(0);
 }
 
-.delay-1 { transition-delay: 0.2s; }
-.delay-2 { transition-delay: 0.4s; }
-.delay-3 { transition-delay: 0.6s; }
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.30s; }
+.delay-3 { transition-delay: 0.45s; }
 
 /* ==================================
    ПЕРВАЯ СЕКЦИЯ (типографика)
@@ -169,7 +177,7 @@ body {
   text-transform: uppercase;
   padding-left: clamp(0.22em, 0.6vw, 0.6em);
   line-height: 1.4;
-  transition-delay: 0.3s;
+  transition-delay: 0.25s;
   text-shadow: var(--soft-shadow);
 }
 
@@ -187,7 +195,7 @@ body {
   justify-content: center;
   gap: 0.25em;
   max-width: 100%;
-  transition-delay: 0.7s;
+  transition-delay: 0.55s;
   text-shadow: var(--soft-shadow);
 }
 
@@ -209,11 +217,11 @@ body {
   outline: 0;
   flex-shrink: 0;
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
     opacity var(--dur-soft) var(--ease-soft),
     transform var(--dur-soft) var(--ease-soft);
-  transition-delay: 1s;
+  transition-delay: 0.85s;
   backface-visibility: hidden;
 }
 
@@ -229,7 +237,7 @@ body {
   letter-spacing: clamp(0.22em, 0.55vw, 0.48em);
   padding-left: clamp(0.22em, 0.55vw, 0.48em);
   line-height: 1.4;
-  transition-delay: 1.25s;
+  transition-delay: 1.05s;
   text-shadow: var(--soft-shadow);
 }
 
@@ -371,9 +379,9 @@ body {
 }
 
 .timing-item:nth-child(1) { transition-delay: 0.05s; }
-.timing-item:nth-child(2) { transition-delay: 0.15s; }
-.timing-item:nth-child(3) { transition-delay: 0.25s; }
-.timing-item:nth-child(4) { transition-delay: 0.35s; }
+.timing-item:nth-child(2) { transition-delay: 0.12s; }
+.timing-item:nth-child(3) { transition-delay: 0.19s; }
+.timing-item:nth-child(4) { transition-delay: 0.26s; }
 
 .timing-time {
   font-family: 'Montserrat', sans-serif;
@@ -1172,7 +1180,7 @@ body {
 </main>
 
 <script>
-// Единая мягкая анимация появления для всего текста
+// Плавная лёгкая анимация появления для всего текста
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
