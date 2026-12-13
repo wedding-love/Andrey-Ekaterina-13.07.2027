@@ -53,7 +53,6 @@ body {
   background-color: #1a1113;
 }
 
-/* Первая секция: текст у верхнего края блока */
 .section--one {
   min-height: 100vh;
   align-items: flex-start;
@@ -76,13 +75,13 @@ body {
   height: 100%;
 }
 
-/* Первый фон затемнён градиентной подложкой (сильнее сверху под текстом) */
+/* Первый фон затемнён сильнее */
 .bg-one {
   background-image:
     linear-gradient(180deg,
-      rgba(35, 18, 10, 0.38) 0%,
-      rgba(35, 18, 10, 0.16) 40%,
-      rgba(35, 18, 10, 0.26) 100%),
+      rgba(25, 12, 6, 0.55) 0%,
+      rgba(25, 12, 6, 0.30) 45%,
+      rgba(25, 12, 6, 0.45) 100%),
     url('./2026-12-12 15.19.09.jpg');
 }
 
@@ -116,10 +115,10 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН — тёмный текст, контрастный ореол
+   ГЛАВНЫЙ ЭКРАН — яркий коричневый без белых подложек
 ================================== */
 .content--one {
-  color: #2e130a;
+  color: #9d4a2b;
   transform: none;
   margin: 0;
 }
@@ -133,17 +132,17 @@ body {
 .content--one .names .amp { font-weight: 700; }
 .content--one .date { font-weight: 600; }
 
+/* Только мягкая тёмная тень — никаких белых «подложек» */
 .content--one .wedding-day,
 .content--one .names,
 .content--one .date {
   text-shadow:
-    0 0 26px rgba(255, 255, 255, 0.70),
-    0 0 10px rgba(255, 255, 255, 0.50),
-    0 1px 2px rgba(0, 0, 0, 0.35);
+    0 2px 12px rgba(0, 0, 0, 0.70),
+    0 1px 3px rgba(0, 0, 0, 0.80);
 }
 
 /* ==================================
-   ЛЁГКАЯ ПЛАВНАЯ АНИМАЦИЯ ДЛЯ ВСЕГО ТЕКСТА
+   ЛЁГКАЯ ПЛАВНАЯ АНИМАЦИЯ — одна для всего текста
 ================================== */
 .reveal {
   opacity: 0;
@@ -177,7 +176,6 @@ body {
   text-transform: uppercase;
   padding-left: clamp(0.22em, 0.6vw, 0.6em);
   line-height: 1.4;
-  transition-delay: 0.25s;
   text-shadow: var(--soft-shadow);
 }
 
@@ -195,7 +193,6 @@ body {
   justify-content: center;
   gap: 0.25em;
   max-width: 100%;
-  transition-delay: 0.55s;
   text-shadow: var(--soft-shadow);
 }
 
@@ -221,7 +218,6 @@ body {
   transition:
     opacity var(--dur-soft) var(--ease-soft),
     transform var(--dur-soft) var(--ease-soft);
-  transition-delay: 0.85s;
   backface-visibility: hidden;
 }
 
@@ -237,7 +233,6 @@ body {
   letter-spacing: clamp(0.22em, 0.55vw, 0.48em);
   padding-left: clamp(0.22em, 0.55vw, 0.48em);
   line-height: 1.4;
-  transition-delay: 1.05s;
   text-shadow: var(--soft-shadow);
 }
 
@@ -943,13 +938,13 @@ body {
     <div class="section__bg bg-one"></div>
     <div class="content content--one">
       <div class="reveal wedding-day">Wedding day</div>
-      <h1 class="reveal names">
+      <h1 class="reveal names delay-1">
         <span>Андрей</span>
         <span class="amp">и</span>
         <span>Екатерина</span>
       </h1>
-      <div class="divider"></div>
-      <div class="reveal date">13.07.2027</div>
+      <div class="divider delay-2"></div>
+      <div class="reveal date delay-3">13.07.2027</div>
     </div>
   </section>
 
@@ -1180,7 +1175,7 @@ body {
 </main>
 
 <script>
-// Плавная лёгкая анимация появления для всего текста
+// Плавная анимация появления — единая для всего текста
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -1197,7 +1192,7 @@ document.querySelectorAll('.reveal, .divider').forEach((element) => {
   revealObserver.observe(element);
 });
 
-// Слайдер Love Story: точное позиционирование по индексу + зацикливание
+// Слайдер Love Story
 const loveGallery = document.querySelector('.love-gallery');
 const loveSlides = Array.from(document.querySelectorAll('.love-slide'));
 const prevBtn = document.querySelector('.love-arrow.prev');
