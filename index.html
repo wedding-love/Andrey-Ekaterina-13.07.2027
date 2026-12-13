@@ -112,12 +112,14 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН — белый текст по центру
+   ГЛАВНЫЙ ЭКРАН — белковый текст по центру
 ================================== */
 .content--one {
-  color: #ffffff;
+  color: var(--beige);
   transform: none;
   margin: auto 0;
+  /* опускаем блок текста чуть ниже центра */
+  padding-top: clamp(30px, 9vh, 100px);
 }
 
 .content--one .wedding-day {
@@ -139,6 +141,7 @@ body {
 
 /* ==================================
    ЕДИНАЯ АНИМАЦИЯ ДЛЯ ВСЕГО ТЕКСТА
+   (появление при прокрутке)
 ================================== */
 .reveal {
   opacity: 0;
@@ -160,6 +163,45 @@ body {
 .delay-1 { transition-delay: 0.15s; }
 .delay-2 { transition-delay: 0.30s; }
 .delay-3 { transition-delay: 0.45s; }
+
+/* ==================================
+   АНИМАЦИЯ ПЕРВОГО ЭКРАНА
+   (мягкое появление снизу вверх после полной загрузки страницы)
+================================== */
+.load-reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  filter: blur(3px);
+  transition:
+    opacity 1.8s var(--ease-soft),
+    transform 1.8s var(--ease-soft),
+    filter 1.8s var(--ease-soft);
+  will-change: opacity, transform, filter;
+}
+
+.load-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+.load-delay-1 { transition-delay: 0.25s; }
+.load-delay-2 { transition-delay: 0.50s; }
+.load-delay-3 { transition-delay: 0.75s; }
+
+/* разделитель на первом экране — мягкая линия, появление вместе с текстом */
+.load-reveal.divider {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 1.8s var(--ease-soft),
+    transform 1.8s var(--ease-soft);
+}
+
+.load-reveal.divider.is-visible {
+  opacity: 0.55;
+  transform: translate3d(0, 0, 0);
+}
 
 /* ==================================
    ПЕРВАЯ СЕКЦИЯ (типографика)
@@ -905,6 +947,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal,
+  .load-reveal,
   .timing-item,
   .guest-field,
   .divider,
@@ -916,11 +959,13 @@ body {
     filter: none !important;
   }
   .reveal,
+  .load-reveal,
   .timing-item,
   .guest-field,
   .love-slide,
   body { opacity: 1 !important; }
-  .divider { opacity: 0.55 !important; }
+  .divider,
+  .load-reveal.divider { opacity: 0.55 !important; }
 }
 </style>
 </head>
@@ -933,14 +978,14 @@ body {
   <section class="section section--one">
     <div class="section__bg bg-one"></div>
     <div class="content content--one">
-      <div class="reveal wedding-day">Wedding day</div>
-      <h1 class="reveal names delay-1">
+      <div class="load-reveal wedding-day">Wedding day</div>
+      <h1 class="load-reveal names load-delay-1">
         <span>Андрей</span>
         <span class="amp">и</span>
         <span>Екатерина</span>
       </h1>
-      <div class="divider delay-2"></div>
-      <div class="reveal date delay-3">13.07.2027</div>
+      <div class="load-reveal divider load-delay-2"></div>
+      <div class="load-reveal date load-delay-3">13.07.2027</div>
     </div>
   </section>
 
@@ -1171,7 +1216,8 @@ body {
 </main>
 
 <script>
-// Единый триггер появления — как только верхняя грань элемента пересекает линию 15% от низа экрана
+// Единый триггер появления при прокрутке.
+// Первый экран сюда НЕ входит — у него своя анимация после полной загрузки.
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -1184,9 +1230,38 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0, rootMargin: '0px 0px -15% 0px' }
 );
 
-document.querySelectorAll('.reveal, .divider').forEach((element) => {
+document.querySelectorAll('.reveal').forEach((element) => {
   revealObserver.observe(element);
 });
+
+// Анимация первого экрана: мягкое появление снизу вверх
+// после полной загрузки страницы (все картинки и шрифты загружены).
+const loadRevealElements = document.querySelectorAll('.load-reveal');
+let loadAnimationStarted = false;
+
+function startLoadAnimation() {
+  if (loadAnimationStarted) return;
+  loadAnimationStarted = true;
+
+  // двойной requestAnimationFrame гарантирует, что браузер
+  // успел отрисовать исходное состояние (снизу + блюр) до старта перехода
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      loadRevealElements.forEach((element) => {
+        element.classList.add('is-visible');
+      });
+    });
+  });
+}
+
+if (document.readyState === 'complete') {
+  startLoadAnimation();
+} else {
+  window.addEventListener('load', startLoadAnimation);
+  // страховка: если какое-то изображение грузится очень долго,
+  // текст всё равно появится через 5 секунд
+  setTimeout(startLoadAnimation, 5000);
+}
 
 // Слайдер Love Story
 const loveGallery = document.querySelector('.love-gallery');
