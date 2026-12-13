@@ -118,8 +118,8 @@ body {
   color: var(--beige);
   transform: none;
   margin: auto 0;
-  /* опускаем блок текста чуть ниже центра */
-  padding-top: clamp(30px, 9vh, 100px);
+  /* опускаем весь блок текста ещё ниже */
+  padding-top: clamp(60px, 15vh, 190px);
 }
 
 .content--one .wedding-day {
@@ -614,6 +614,41 @@ body {
   outline: none;
 }
 
+/* --- Мягкое появление элементов локации (без резкости и без blur) --- */
+@keyframes locationRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.content--four .reveal,
+.content--four .reveal.is-visible {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  filter: none;
+  transition: none;
+}
+
+.content--four .reveal.is-visible {
+  animation: locationRise 2.6s var(--ease-soft) forwards;
+}
+
+.content--four .reveal.delay-1 { animation-delay: 0.25s; }
+.content--four .reveal.delay-2 { animation-delay: 0.50s; }
+.content--four .reveal.delay-3 { animation-delay: 0.75s; }
+
+/* Кнопка сохраняет плавный hover, но не перебивает анимацию появления */
+.content--four .location-btn {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
 /* ==================================
    ШЕСТАЯ СЕКЦИЯ (ДРЕСС-КОД)
 ================================== */
@@ -966,6 +1001,15 @@ body {
   body { opacity: 1 !important; }
   .divider,
   .load-reveal.divider { opacity: 0.55 !important; }
+
+  /* отключаем отдельную анимацию локации */
+  .content--four .reveal,
+  .content--four .reveal.is-visible {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }
 </style>
 </head>
