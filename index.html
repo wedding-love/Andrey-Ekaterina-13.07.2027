@@ -75,7 +75,6 @@ body {
   height: 100%;
 }
 
-/* Первый фон затемнён сильнее */
 .bg-one {
   background-image:
     linear-gradient(180deg,
@@ -115,10 +114,10 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН — яркий коричневый без белых подложек
+   ГЛАВНЫЙ ЭКРАН — шоколадный текст без подложек
 ================================== */
 .content--one {
-  color: #9d4a2b;
+  color: #6b3718;
   transform: none;
   margin: 0;
 }
@@ -132,17 +131,16 @@ body {
 .content--one .names .amp { font-weight: 700; }
 .content--one .date { font-weight: 600; }
 
-/* Только мягкая тёмная тень — никаких белых «подложек» */
 .content--one .wedding-day,
 .content--one .names,
 .content--one .date {
   text-shadow:
-    0 2px 12px rgba(0, 0, 0, 0.70),
-    0 1px 3px rgba(0, 0, 0, 0.80);
+    0 2px 14px rgba(0, 0, 0, 0.75),
+    0 1px 2px rgba(0, 0, 0, 0.90);
 }
 
 /* ==================================
-   ЛЁГКАЯ ПЛАВНАЯ АНИМАЦИЯ — одна для всего текста
+   ЛЁГКАЯ ПЛАВНАЯ АНИМАЦИЯ
 ================================== */
 .reveal {
   opacity: 0;
@@ -1175,7 +1173,7 @@ body {
 </main>
 
 <script>
-// Плавная анимация появления — единая для всего текста
+// Плавная анимация появления — только когда элемент реально въехал в кадр
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -1185,7 +1183,7 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.2, rootMargin: '0px 0px -2% 0px' }
+  { threshold: 0.25, rootMargin: '0px 0px -25% 0px' }
 );
 
 document.querySelectorAll('.reveal, .divider').forEach((element) => {
