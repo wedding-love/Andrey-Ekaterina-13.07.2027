@@ -18,7 +18,7 @@
   --love-bg: #e6d1b6;
   --soft-shadow: 0 1px 14px rgba(255, 255, 255, 0.30);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
-  --dur-soft: 1.9s;
+  --dur-soft: 2.2s;
 }
 
 *,
@@ -78,9 +78,9 @@ body {
 .bg-one {
   background-image:
     linear-gradient(180deg,
-      rgba(25, 12, 6, 0.55) 0%,
-      rgba(25, 12, 6, 0.30) 45%,
-      rgba(25, 12, 6, 0.45) 100%),
+      rgba(20, 10, 5, 0.55) 0%,
+      rgba(20, 10, 5, 0.30) 45%,
+      rgba(20, 10, 5, 0.45) 100%),
     url('./2026-12-12 15.19.09.jpg');
 }
 
@@ -114,10 +114,10 @@ body {
 }
 
 /* ==================================
-   ГЛАВНЫЙ ЭКРАН — шоколадный текст без подложек
+   ГЛАВНЫЙ ЭКРАН — белый текст, мягкая тень
 ================================== */
 .content--one {
-  color: #6b3718;
+  color: #ffffff;
   transform: none;
   margin: 0;
 }
@@ -135,17 +135,17 @@ body {
 .content--one .names,
 .content--one .date {
   text-shadow:
-    0 2px 14px rgba(0, 0, 0, 0.75),
-    0 1px 2px rgba(0, 0, 0, 0.90);
+    0 2px 14px rgba(0, 0, 0, 0.55),
+    0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
 /* ==================================
-   ЛЁГКАЯ ПЛАВНАЯ АНИМАЦИЯ
+   ЕДИНАЯ АНИМАЦИЯ ДЛЯ ВСЕГО ТЕКСТА
 ================================== */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  filter: blur(1.5px);
+  transform: translate3d(0, 24px, 0);
+  filter: blur(2px);
   transition:
     opacity var(--dur-soft) var(--ease-soft),
     transform var(--dur-soft) var(--ease-soft),
@@ -198,7 +198,7 @@ body {
   font-style: normal;
   font-weight: 300;
   font-size: 0.55em;
-  opacity: 0.75;
+  opacity: 0.85;
   transform: translateY(-0.08em);
   flex-shrink: 0;
 }
@@ -212,7 +212,7 @@ body {
   outline: 0;
   flex-shrink: 0;
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 24px, 0);
   transition:
     opacity var(--dur-soft) var(--ease-soft),
     transform var(--dur-soft) var(--ease-soft);
@@ -220,7 +220,7 @@ body {
 }
 
 .divider.is-visible {
-  opacity: 0.45;
+  opacity: 0.55;
   transform: translate3d(0, 0, 0);
 }
 
@@ -922,7 +922,7 @@ body {
   .guest-field,
   .love-slide,
   body { opacity: 1 !important; }
-  .divider { opacity: 0.45 !important; }
+  .divider { opacity: 0.55 !important; }
 }
 </style>
 </head>
@@ -1173,7 +1173,7 @@ body {
 </main>
 
 <script>
-// Плавная анимация появления — только когда элемент реально въехал в кадр
+// Единый триггер для всего текста — по пересечению верхней грани с линией 15% от низа экрана
 const revealObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -1183,7 +1183,7 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.25, rootMargin: '0px 0px -25% 0px' }
+  { threshold: 0, rootMargin: '0px 0px -15% 0px' }
 );
 
 document.querySelectorAll('.reveal, .divider').forEach((element) => {
