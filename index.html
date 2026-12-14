@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 
+<!-- Pageclip stylesheet -->
+<link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
+
 <style>
 :root {
   --brown: #52281a;
@@ -881,6 +884,44 @@ body {
   outline: none;
 }
 
+.guest-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================================
+   СООБЩЕНИЕ ОБ УСПЕШНОЙ ОТПРАВКЕ
+================================== */
+#formSuccess {
+  display: none;
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--beige);
+}
+
+#formSuccess.is-visible {
+  display: block;
+}
+
+#formSuccess h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  color: var(--beige);
+  margin-bottom: 14px;
+  text-shadow: var(--soft-shadow);
+}
+
+#formSuccess p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--beige);
+  line-height: 1.7;
+  text-shadow: var(--soft-shadow);
+}
+
 /* ==================================
    ДЕВЯТАЯ СЕКЦИЯ (КОНТАКТЫ) — столбиком
 ================================== */
@@ -1176,7 +1217,12 @@ body {
         чтобы мы могли подготовиться к празднику.
       </p>
 
-      <form class="guest-form">
+      <!-- ✅ ФОРМА С ПОДКЛЮЧЁННЫМ PAGECLIP -->
+      <form class="guest-form pageclip-form"
+            id="guestForm"
+            action="https://send.pageclip.co/IACGYfFN6f4mTNlMxflkz9qxTLhXe1HX/Answers"
+            method="POST">
+
         <div class="guest-field reveal">
           <label for="guest-name">Ваше имя и фамилия</label>
           <input class="guest-input" id="guest-name" name="guest-name" type="text" placeholder="Имя и фамилия" autocomplete="name" required>
@@ -1190,16 +1236,33 @@ body {
           </div>
         </div>
 
+        <!-- ✅ НОВЫЙ ВОПРОС: один или с кем-то -->
+        <div class="guest-field reveal" role="group" aria-labelledby="q-companion">
+          <p class="guest-question" id="q-companion">Вы будете один(одна) или с кем-то?</p>
+          <div class="guest-options">
+            <label class="guest-option"><input type="radio" name="companion" value="Один/одна" required> Один / одна</label>
+            <label class="guest-option"><input type="radio" name="companion" value="С кем-то"> С кем-то</label>
+          </div>
+        </div>
+
+        <!-- ✅ УСЛОВНОЕ ПОЛЕ: ФИО второго гостя -->
+        <div class="guest-field reveal" id="companion-name-field" style="display: none;">
+          <label for="companion-name">ФИО второго гостя</label>
+          <input class="guest-input" id="companion-name" name="companion-name" type="text" placeholder="Имя и фамилия второго гостя">
+        </div>
+
+        <!-- ✅ НАПИТКИ: чекбоксы без name, всё собирается в один hidden input -->
         <div class="guest-field reveal" role="group" aria-labelledby="q-drinks">
           <p class="guest-question" id="q-drinks">Какие напитки вы предпочитаете?</p>
-          <div class="guest-options">
-            <label class="guest-option"><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
-            <label class="guest-option"><input type="checkbox" name="drinks" value="Белое вино"> Белое вино</label>
-            <label class="guest-option"><input type="checkbox" name="drinks" value="Красное вино"> Красное вино</label>
-            <label class="guest-option"><input type="checkbox" name="drinks" value="Водка"> Водка</label>
-            <label class="guest-option"><input type="checkbox" name="drinks" value="Виски"> Виски</label>
-            <label class="guest-option"><input type="checkbox" name="drinks" value="Безалкогольные"> Безалкогольные</label>
+          <div class="guest-options" id="drinksCheckboxes">
+            <label class="guest-option"><input type="checkbox" value="Шампанское"> Шампанское</label>
+            <label class="guest-option"><input type="checkbox" value="Белое вино"> Белое вино</label>
+            <label class="guest-option"><input type="checkbox" value="Красное вино"> Красное вино</label>
+            <label class="guest-option"><input type="checkbox" value="Водка"> Водка</label>
+            <label class="guest-option"><input type="checkbox" value="Виски"> Виски</label>
+            <label class="guest-option"><input type="checkbox" value="Безалкогольные"> Безалкогольные</label>
           </div>
+          <input type="hidden" name="drinks" id="drinksHidden" value="">
         </div>
 
         <div class="guest-field reveal" role="group" aria-labelledby="q-hotdish">
@@ -1239,8 +1302,17 @@ body {
           </div>
         </div>
 
-        <button class="guest-submit reveal" type="submit">Отправить</button>
+        <!-- ✅ КНОПКА С КЛАССОМ PAGECLIP -->
+        <button class="guest-submit reveal pageclip-form__submit" type="submit">
+          <span>Отправить</span>
+        </button>
       </form>
+
+      <!-- ✅ СООБЩЕНИЕ ОБ УСПЕШНОЙ ОТПРАВКЕ -->
+      <div id="formSuccess">
+        <h3>Спасибо!</h3>
+        <p>Ваши ответы сохранены.<br>Мы вас очень ждём!</p>
+      </div>
     </div>
   </section>
 
@@ -1258,6 +1330,9 @@ body {
   </section>
 
 </main>
+
+<!-- ✅ Pageclip JS -->
+<script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
 // Единый триггер появления при прокрутке.
@@ -1333,32 +1408,81 @@ if (loveGallery && loveSlides.length > 1 && prevBtn && nextBtn) {
   nextBtn.addEventListener('click', () => goToSlide(getCurrentIndex() + 1));
 }
 
-const guestForm = document.querySelector('.guest-form');
+// ==================================
+// ✅ НАПИТКИ: собираем все выбранные в ОДНО поле drinks
+// ==================================
+const drinksCheckboxes = document.querySelectorAll('#drinksCheckboxes input[type="checkbox"]');
+const drinksHidden = document.getElementById('drinksHidden');
 
-if (guestForm) {
-  guestForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(guestForm);
-    const guestAnswers = {
-      name: formData.get('guest-name'),
-      attendance: formData.get('attendance'),
-      drinks: formData.getAll('drinks'),
-      hotdish: formData.get('hotdish'),
-      restrictions: formData.get('restrictions'),
-      transfer: formData.get('transfer'),
-      car: formData.get('car'),
-      guesthouse: formData.get('guesthouse')
-    };
-
-    console.log('Ответ гостя:', guestAnswers);
-    const submitButton = guestForm.querySelector('.guest-submit');
-    submitButton.disabled = true;
-    submitButton.textContent = 'Отправлено';
-    submitButton.setAttribute('aria-live', 'polite');
-    alert('Спасибо! Ваши ответы сохранены.');
-  });
+if (drinksCheckboxes.length && drinksHidden) {
+  const updateDrinksHidden = () => {
+    const selected = Array.from(drinksCheckboxes)
+      .filter(cb => cb.checked)
+      .map(cb => cb.value);
+    drinksHidden.value = selected.join(', ');
+  };
+  drinksCheckboxes.forEach(cb => cb.addEventListener('change', updateDrinksHidden));
+  updateDrinksHidden(); // на случай если браузер восстановил состояние формы
 }
+
+// ==================================
+// ✅ ВОПРОС «ОДИН / С КЕМ-ТО» + УСЛОВНОЕ ПОЛЕ ФИО
+// ==================================
+const companionRadios = document.querySelectorAll('input[name="companion"]');
+const companionNameField = document.getElementById('companion-name-field');
+const companionNameInput = document.getElementById('companion-name');
+
+function updateCompanionField() {
+  const selected = document.querySelector('input[name="companion"]:checked');
+
+  if (selected && selected.value === 'С кем-то') {
+    companionNameField.style.display = 'flex';
+    companionNameInput.required = true;
+  } else {
+    companionNameField.style.display = 'none';
+    companionNameInput.required = false;
+    companionNameInput.value = '';
+  }
+}
+
+companionRadios.forEach(r => r.addEventListener('change', updateCompanionField));
+
+// ==================================
+// ✅ ФОРМА: Pageclip + кастомное сообщение об успехе
+// ==================================
+(function() {
+  const guestForm = document.getElementById('guestForm');
+  const formSuccess = document.getElementById('formSuccess');
+
+  if (guestForm && formSuccess) {
+    let handled = false;
+
+    function showSuccess() {
+      if (handled) return;
+      handled = true;
+      guestForm.style.display = 'none';
+      formSuccess.classList.add('is-visible');
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Основной слушатель — событие Pageclip
+    guestForm.addEventListener('pageclip-form-submit', function(e) {
+      if (e.detail && e.detail.success) {
+        showSuccess();
+      }
+    });
+
+    // Fallback — MutationObserver на случай, если Pageclip заменит/поменяет что-то
+    const observer = new MutationObserver(() => {
+      if (guestForm.classList.contains('pageclip-form--success') ||
+          guestForm.classList.contains('pageclip-form__success')) {
+        showSuccess();
+        observer.disconnect();
+      }
+    });
+    observer.observe(guestForm, { attributes: true, childList: true, subtree: true });
+  }
+})();
 </script>
 
 </body>
